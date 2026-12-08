@@ -20,6 +20,7 @@ This repository contains Team One's presentation and supporting artifacts for th
 | Manufacturing explainer | `supporting/manufacturing-explainer.html` |
 | Tablet blueprint guide | `supporting/tablet-blueprint.html` |
 | Narrative planning notes | `supporting/narrative-plan.txt` |
+| Interactive factory illustration | `anatomy-pipeline.html` | Standalone animated isometric factory. Linked from slide 8. |
 | Interactive pipeline prototype | `interactive-pipeline/index.html` |
 | Verification screenshots | `assets/verification/` |
 | Original challenge photo | `assets/context/hackathon-challenge.jpg` |

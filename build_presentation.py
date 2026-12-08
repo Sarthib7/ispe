@@ -190,7 +190,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-meta"><span><strong>08</strong> · End-to-end workflow</span><span>Required artifact</span></div>
 <h2>One batch. One connected flow.</h2>
 <div class="figure">__E2E__</div>
-<div class="figure-note"><span>One connected workflow. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
+<div class="figure-note"><span>One connected workflow. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a> · <a href="anatomy-pipeline.html">Interactive factory illustration</a></span></div>
 <p class="ref-note">Pilot: prove one material handover and one sample return. Scale-up: repeat the same handover pattern. Industry need: a shared handover schema for scan, seal, airlock, task, and result events.</p>
 </div>
 </section>
