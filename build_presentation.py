@@ -1,8 +1,14 @@
 from pathlib import Path
-root=Path('/Users/sarthiborkar/Desktop/ISPE')
-arch=(root/'excalidraw/architecture-one-system.svg').read_text(errors='ignore')
-e2e=(root/'excalidraw/tablet-simple-e2e.svg').read_text(errors='ignore')
-focus_file=root/'excalidraw/architecture-one-manufacturing-focus.svg'
+here=Path('.').resolve()
+if (here/'diagrams/current').exists():
+    root=here; diag='diagrams/current'
+elif (here/'excalidraw').exists():
+    root=here; diag='excalidraw'
+else:
+    root=Path('/Users/sarthiborkar/Desktop/ISPE'); diag='excalidraw'
+arch=(root/f'{diag}/system-editorial.svg').read_text(errors='ignore')
+e2e=(root/f'{diag}/e2e-editorial.svg').read_text(errors='ignore')
+focus_file=root/f'{diag}/system-focus-editorial.svg'
 focus=focus_file.read_text(errors='ignore') if focus_file.exists() else arch
 html='''<!doctype html>
 <html lang="en">
@@ -135,7 +141,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-meta"><span><strong>04</strong> · System diagram</span><span>Required artifact</span></div>
 <h2>ONE system view.</h2>
 <div class="figure">__ARCH__</div>
-<div class="figure-note"><span>Labeled arrows show the operating flow. Reference: ISA-95 and ISPE Baseline Guide Volume 8.</span><span><a href="excalidraw/architecture-one-system.excalidraw">Editable source</a></span></div>
+<div class="figure-note"><span>Labeled arrows show the operating flow. Reference: ISA-95 and ISPE Baseline Guide Volume 8.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
 </div>
 </section>
 
@@ -144,7 +150,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-meta"><span><strong>05</strong> · Scope</span><span>Manufacturing plane</span></div>
 <h2>We focus on manufacturing.</h2>
 <div class="figure">__FOCUS__</div>
-<div class="figure-note"><span>Warehouse and QC stay connected, but the manufacturing plane is the scope of this proposal.</span><span><a href="excalidraw/architecture-one-manufacturing-focus.excalidraw">Editable source</a></span></div>
+<div class="figure-note"><span>Warehouse and QC stay connected, but the manufacturing plane is the scope of this proposal.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
 </div>
 </section>
 
@@ -184,7 +190,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-meta"><span><strong>08</strong> · End-to-end workflow</span><span>Required artifact</span></div>
 <h2>One batch. One connected flow.</h2>
 <div class="figure">__E2E__</div>
-<div class="figure-note"><span>One connected workflow. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="excalidraw/tablet-simple-e2e.excalidraw">Editable source</a></span></div>
+<div class="figure-note"><span>One connected workflow. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
 <p class="ref-note">Pilot: prove one material handover and one sample return. Scale-up: repeat the same handover pattern. Industry need: a shared handover schema for scan, seal, airlock, task, and result events.</p>
 </div>
 </section>
@@ -243,7 +249,15 @@ const h=parseInt((location.hash||'').replace(/^#s?/,''),10);if(h)show(h-1);else 
 </body>
 </html>
 '''
-html=html.replace('__ARCH__',arch).replace('__FOCUS__',focus).replace('__E2E__',e2e)
-out=root/'tablet-presentation.html'
-out.write_text(html)
-print('written',out,'bytes',out.stat().st_size)
+html=html.replace('__ARCH__',arch).replace('__FOCUS__',focus).replace('__E2E__',e2e).replace('__DIAG__',diag)
+if diag=='diagrams/current':
+    for name in ('index.html','NEWEST-tablet-presentation.html'):
+        out=root/name
+        out.write_text(html)
+        print('written',out,'bytes',out.stat().st_size)
+    stray=root/'tablet-presentation.html'
+    if stray.exists(): stray.unlink()
+else:
+    out=root/'tablet-presentation.html'
+    out.write_text(html)
+    print('written',out,'bytes',out.stat().st_size)

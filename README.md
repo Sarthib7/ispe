@@ -9,8 +9,8 @@ This repository contains Team One's presentation and supporting artifacts for th
 | Newest 10-slide presentation | `index.html` | Present this file. Use the arrow keys. |
 | Same newest presentation, explicit name | `NEWEST-tablet-presentation.html` | Share or download this copy. It is identical to `index.html`. |
 | PowerPoint version | `ONE-tablet-presentation.pptx` | Present in PowerPoint, Keynote, or Google Slides. Slides are fixed images of the newest deck. |
-| Editable system diagram | `diagrams/current/architecture-one-system.excalidraw` | Edit the full system authority map. |
-| Editable workflow diagram | `diagrams/current/tablet-simple-e2e.excalidraw` | Edit the connected batch workflow. |
+| Diagram generator | `diagrams/current/build_editorial_diagrams.py` | Edit this Python file, run it, then run `build_presentation.py`. It writes the editorial system, focus, and workflow SVGs. |
+| Earlier Excalidraw sketches | `diagrams/archive/` | Earlier hand-drawn diagram iterations. Not used in the newest deck. |
 | Draft history | `drafts/` | Compare Draft 1 and Draft 2. |
 
 ## Supporting material
