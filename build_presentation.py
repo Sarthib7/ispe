@@ -54,7 +54,7 @@ p{font-size:18px;line-height:1.5;color:#242424;margin-bottom:14px;max-width:820p
 .simple-table td:first-child{font-weight:650}
 .figure{border:1px solid var(--line);background:#fff;margin-top:26px;overflow:auto}
 .figure svg{display:block;width:100%;height:auto;min-width:920px}
-.diagram-slide .figure svg{width:auto;max-width:100%;height:64vh;min-width:0;margin:0 auto}
+.diagram-slide h2{font-size:clamp(38px,4.5vw,60px);margin:22px 0 12px}.diagram-slide .figure{margin-top:16px}.diagram-slide .figure svg{width:auto;max-width:100%;height:64vh;min-width:0;margin:0 auto}
 .figure-note{display:flex;justify-content:space-between;gap:20px;color:var(--secondary);font-size:13px;margin-top:10px}
 .pipeline-frame{border:1px solid var(--line);background:#fff;height:calc(100vh - 255px);min-height:500px;margin-top:24px;overflow:hidden}
 .pipeline-frame iframe{width:100%;height:100%;border:0;display:block}
@@ -62,6 +62,7 @@ p{font-size:18px;line-height:1.5;color:#242424;margin-bottom:14px;max-width:820p
 .flow-cell{padding:18px;border-right:1px solid var(--line);min-height:132px}.flow-cell:last-child{border-right:0}
 .flow-cell b{display:block;font-size:16px;margin-bottom:8px}.flow-cell span{font-size:14px;color:#444;line-height:1.35}
 .flow-cell.accent{background:#000;color:#fff}.flow-cell.accent span{color:#d4d4d4}
+.sequence-rail{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);margin-top:30px;background:#fff}.seq{position:relative;min-height:190px;padding:20px 16px 16px;border-right:1px solid var(--line)}.seq:last-child{border-right:0}.seq:not(:last-child)::after{content:"→";position:absolute;right:10px;top:16px;font-size:14px;color:#777}.seq-num{width:30px;height:30px;border:1px solid #111;border-radius:50%;display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:11px;margin-bottom:18px}.seq b{display:block;font-size:15px;line-height:1.2;margin-bottom:9px}.seq p{font-size:12.5px;line-height:1.4;color:#444;margin:0}.seq.airlock{background:#000;color:#fff}.seq.airlock p{color:#d4d4d4}.seq.airlock .seq-num{border-color:#fff;color:#fff}.seq.airlock::after{color:#fff}
 .checklist{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .checklist li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.4}
 .checklist li:before{content:"✓";font-weight:700;color:var(--green)}
@@ -74,9 +75,10 @@ p{font-size:18px;line-height:1.5;color:#242424;margin-bottom:14px;max-width:820p
 .footer-nav button:hover{background:#222}.progress{width:min(360px,32vw);height:4px;background:#333;overflow:hidden}.bar{height:100%;background:#fff;width:0%}
 .slidecount{color:#bbb;font-size:12px;min-width:64px;text-align:center;font-family:"Geist Mono",monospace}
 a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
-@media(max-width:900px){.slide{padding:28px 20px 82px}.grid,.two,.three,.four{grid-template-columns:1fr}.rule-row{grid-template-columns:52px 1fr}.rule-row span{grid-column:2}.flow-strip{grid-template-columns:1fr}.flow-cell{border-right:0;border-bottom:1px solid var(--line)}.figure svg{min-width:760px}.diagram-slide .figure svg{width:900px;max-width:none;height:auto;min-width:900px}.pipeline-frame{min-height:430px}.slide-meta{font-size:12px}h1{font-size:52px}h2{font-size:42px}}
+@media(max-width:900px){.slide{padding:28px 20px 82px}.grid,.two,.three,.four{grid-template-columns:1fr}.rule-row{grid-template-columns:52px 1fr}.rule-row span{grid-column:2}.flow-strip{grid-template-columns:1fr}.flow-cell{border-right:0;border-bottom:1px solid var(--line)}.sequence-rail{grid-template-columns:1fr}.seq{border-right:0;border-bottom:1px solid var(--line);min-height:0}.seq:last-child{border-bottom:0}.figure svg{min-width:760px}.diagram-slide .figure svg{width:900px;max-width:none;height:auto;min-width:900px}.pipeline-frame{min-height:430px}.slide-meta{font-size:12px}h1{font-size:52px}h2{font-size:42px}}
 @media print{.slide{display:block;page-break-after:always;min-height:auto}.footer-nav{display:none}body{background:#fff}.pipeline-frame iframe{display:none}}
 .intro-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:30px}.plane-card{padding:24px;min-height:190px;border-right:1px solid var(--line)}.plane-card:last-child{border-right:0}.plane-card b{display:block;font-size:22px;margin-bottom:10px}.plane-card span{color:#444;font-size:15px;line-height:1.4}.plane-icon{width:48px;height:48px;border:1px solid #111;border-radius:10px;margin-bottom:24px;display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:12px}.meme{border:1px solid var(--line);background:#fafafa;margin-top:24px;padding:18px}.meme svg{width:100%;height:auto;display:block}.gov-highlight{background:#e7f5ff;font-weight:650}.ref-note{font-size:11px;color:var(--secondary);margin-top:12px}.question-list{border-top:1px solid var(--line);margin-top:28px}.question-list div{padding:18px 0;border-bottom:1px solid var(--line);font-size:22px;letter-spacing:-.02em}@media(max-width:900px){.intro-grid{grid-template-columns:1fr}.plane-card{border-right:0;border-bottom:1px solid var(--line)}}
+[data-title="Workflow"] h2{font-size:54px;margin:16px 0 8px}[data-title="Workflow"] .figure svg{height:62vh}
 [data-title="Title"] h1{font-size:clamp(46px,6vw,82px);margin:28px 0 16px}[data-title="Title"] .plane-card{min-height:150px;padding:18px 22px}[data-title="Title"] .black{padding:20px 24px;margin-top:20px}.meme{padding:10px}.meme svg{width:min(720px,100%);margin:0 auto}.question-list div{padding:12px 0;font-size:19px}
 </style>
 </head>
@@ -93,7 +95,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="plane-card"><div class="plane-icon">MES</div><b>Manufacturing</b><span>Batch execution, equipment suitability, process evidence, and material use.</span></div>
 <div class="plane-card"><div class="plane-icon">LIMS</div><b>Quality control</b><span>Sample receipt, testing, review, result status, and quality evidence.</span></div>
 </div>
-<div class="black"><strong>ONE · Operational Network for Execution</strong><p>One coordination layer. Three operating planes. Verified physical work.</p></div>
+<div class="black"><strong>ONE · Operational Network for Execution</strong><p>One coordination layer. Three operating planes. One shared handover record.</p></div>
 </div>
 </section>
 
@@ -122,7 +124,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="flow-cell"><b>Quality control</b><span>LIMS owns sample receipt, testing, review, and result status.</span></div>
 <div class="flow-cell"><b>Physical work</b><span>Fleet managers, robots, airlocks, equipment, sensors, and trained operators perform the work.</span></div>
 </div>
-<div class="band"><strong>Boundary</strong><p>ONE is the coordination and evidence layer. It does not replace WMS, MES, or LIMS.</p></div>
+<div class="band"><strong>Boundary</strong><p>ONE is the coordination and evidence layer. Its USP is one shared handover record across the planes. It does not replace WMS, MES, or LIMS.</p></div>
 <p class="ref-note">Reference: ISA-95 separation of business, operations, and control responsibilities.</p>
 </div>
 </section>
@@ -149,13 +151,13 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>06</strong> · How work starts</span><span>Order to airlock</span></div>
 <h2>First ONE checks readiness. Then physical work starts.</h2>
-<div class="rule-list">
-<div class="rule-row"><span class="num">01</span><b>Create order</b><span>ONE receives the manufacturing order and creates the operational workflow.</span></div>
-<div class="rule-row"><span class="num">02</span><b>Check materials</b><span>WMS confirms approved material, quantity, location, and release status.</span></div>
-<div class="rule-row"><span class="num">03</span><b>Check equipment</b><span>MES confirms recipe fit, equipment suitability, clean state, calibration, and readiness.</span></div>
-<div class="rule-row"><span class="num">04</span><b>Release work</b><span>ONE releases the warehouse movement and MES receives the production request.</span></div>
-<div class="rule-row"><span class="num">05</span><b>Move to airlock</b><span>The warehouse fleet manager moves the sealed container into the material airlock.</span></div>
-<div class="rule-row"><span class="num">06</span><b>Notify manufacturing</b><span>The delivery event reaches MES and ONE. Manufacturing can start the internal mission.</span></div>
+<div class="sequence-rail">
+<div class="seq"><div class="seq-num">01</div><b>Create order</b><p>ONE receives the manufacturing order.</p></div>
+<div class="seq"><div class="seq-num">02</div><b>Check materials</b><p>WMS confirms approved material, quantity, location, and release status.</p></div>
+<div class="seq"><div class="seq-num">03</div><b>Check equipment</b><p>MES confirms recipe fit, suitability, clean state, and calibration.</p></div>
+<div class="seq"><div class="seq-num">04</div><b>Release work</b><p>ONE releases movement. MES receives the production request.</p></div>
+<div class="seq airlock"><div class="seq-num">05</div><b>Move to airlock</b><p>The warehouse fleet manager moves the sealed container.</p></div>
+<div class="seq"><div class="seq-num">06</div><b>Notify manufacturing</b><p>MES and ONE receive the delivery event. The internal mission can start.</p></div>
 </div>
 <div class="band"><strong>Exception example</strong><p>If the wrong container reaches the airlock, the handover stops. WMS corrects the material. MES decides batch impact. QA owns deviation disposition.</p></div>
 </div>
@@ -182,6 +184,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <h2>One batch. One connected flow.</h2>
 <div class="figure">__E2E__</div>
 <div class="figure-note"><span>One connected workflow. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="diagrams/current/tablet-simple-e2e.excalidraw">Editable source</a></span></div>
+<p class="ref-note">Pilot: prove one material handover and one sample return. Scale-up: repeat the same handover pattern. Industry need: a shared handover schema for scan, seal, airlock, task, and result events.</p>
 </div>
 </section>
 
@@ -198,7 +201,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <tr><td>Batch disposition</td><td>MES, signed by the QP</td><td>QA</td></tr>
 <tr class="gov-highlight"><td>Handover record, chain of custody</td><td>ONE Handover Bus, append only</td><td>Site flow owner</td></tr>
 </tbody></table>
-<div class="band"><strong>Adoption rule</strong><p>One owner per fact, never a shared one. ONE owns exactly one row. This adds a single validation scope and does not force requalification of the six systems above it.</p></div>
+<div class="band"><strong>Adoption rule</strong><p>One owner per fact, never a shared one. ONE owns exactly one row. This adds a single validation scope and does not force requalification of the six systems above it. Training uses this table. The site flow owner communicates changes and runs exception drills before go-live.</p></div>
 <p class="ref-note">Reference: APQ Guide: Cultural Excellence and Pharma 4.0 Holistic Digital Enablement.</p>
 </div>
 </section>

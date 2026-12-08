@@ -61,7 +61,7 @@ The script writes both `index.html` and `NEWEST-tablet-presentation.html`.
 The newest deck was checked in Brave before packaging:
 
 - 10 slides loaded.
-- Maximum desktop content height was 810 px at 1440×900.
+- No slide exceeded the 900 px desktop viewport at 1440×900.
 - Mobile width 390 px had no horizontal page overflow.
 - Keyboard navigation and hash links `#4` and `#s8` worked.
 - The browser showed 0 console messages and 0 page errors.
