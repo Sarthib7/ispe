@@ -8,6 +8,7 @@ This repository contains Team One's presentation and supporting artifacts for th
 |---|---|---|
 | Newest 10-slide presentation | `index.html` | Present this file. Use the arrow keys. |
 | Same newest presentation, explicit name | `NEWEST-tablet-presentation.html` | Share or download this copy. It is identical to `index.html`. |
+| PowerPoint version | `ONE-tablet-presentation.pptx` | Present in PowerPoint, Keynote, or Google Slides. Slides are fixed images of the newest deck. |
 | Editable system diagram | `diagrams/current/architecture-one-system.excalidraw` | Edit the full system authority map. |
 | Editable workflow diagram | `diagrams/current/tablet-simple-e2e.excalidraw` | Edit the connected batch workflow. |
 | Draft history | `drafts/` | Compare Draft 1 and Draft 2. |
@@ -79,6 +80,7 @@ The newest deck was checked in Brave before packaging:
 |---|---|
 | `index.html` | Newest presentation for browser use. |
 | `NEWEST-tablet-presentation.html` | Explicitly named copy of the newest presentation. |
+| `ONE-tablet-presentation.pptx` | PowerPoint export of the newest deck. Regenerate it after slide edits. |
 | `build_presentation.py` | Builds the newest presentation from the current SVG files. |
 | `slides/` | Older presentation versions. |
 | `drafts/` | Frozen draft snapshots. |

@@ -1,8 +1,8 @@
 from pathlib import Path
-root=Path(__file__).resolve().parent
-arch=(root/'diagrams/current/architecture-one-system.svg').read_text(errors='ignore')
-e2e=(root/'diagrams/current/tablet-simple-e2e.svg').read_text(errors='ignore')
-focus_file=root/'diagrams/current/architecture-one-manufacturing-focus.svg'
+root=Path('/Users/sarthiborkar/Desktop/ISPE')
+arch=(root/'excalidraw/architecture-one-system.svg').read_text(errors='ignore')
+e2e=(root/'excalidraw/tablet-simple-e2e.svg').read_text(errors='ignore')
+focus_file=root/'excalidraw/architecture-one-manufacturing-focus.svg'
 focus=focus_file.read_text(errors='ignore') if focus_file.exists() else arch
 html='''<!doctype html>
 <html lang="en">
@@ -77,7 +77,7 @@ p{font-size:18px;line-height:1.5;color:#242424;margin-bottom:14px;max-width:820p
 a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-width:900px){.slide{padding:28px 20px 82px}.grid,.two,.three,.four{grid-template-columns:1fr}.rule-row{grid-template-columns:52px 1fr}.rule-row span{grid-column:2}.flow-strip{grid-template-columns:1fr}.flow-cell{border-right:0;border-bottom:1px solid var(--line)}.sequence-rail{grid-template-columns:1fr}.seq{border-right:0;border-bottom:1px solid var(--line);min-height:0}.seq:last-child{border-bottom:0}.figure svg{min-width:760px}.diagram-slide .figure svg{width:900px;max-width:none;height:auto;min-width:900px}.pipeline-frame{min-height:430px}.slide-meta{font-size:12px}h1{font-size:52px}h2{font-size:42px}}
 @media print{.slide{display:block;page-break-after:always;min-height:auto}.footer-nav{display:none}body{background:#fff}.pipeline-frame iframe{display:none}}
-.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:30px}.plane-card{padding:24px;min-height:190px;border-right:1px solid var(--line)}.plane-card:last-child{border-right:0}.plane-card b{display:block;font-size:22px;margin-bottom:10px}.plane-card span{color:#444;font-size:15px;line-height:1.4}.plane-icon{width:48px;height:48px;border:1px solid #111;border-radius:10px;margin-bottom:24px;display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:12px}.meme{border:1px solid var(--line);background:#fafafa;margin-top:24px;padding:18px}.meme svg{width:100%;height:auto;display:block}.gov-highlight{background:#e7f5ff;font-weight:650}.ref-note{font-size:11px;color:var(--secondary);margin-top:12px}.question-list{border-top:1px solid var(--line);margin-top:28px}.question-list div{padding:18px 0;border-bottom:1px solid var(--line);font-size:22px;letter-spacing:-.02em}@media(max-width:900px){.intro-grid{grid-template-columns:1fr}.plane-card{border-right:0;border-bottom:1px solid var(--line)}}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:30px}.plane-card{padding:24px;min-height:190px;border-right:1px solid var(--line)}.plane-card:last-child{border-right:0}.plane-card b{display:block;font-size:22px;margin-bottom:10px}.plane-card span{color:#444;font-size:15px;line-height:1.4}.plane-icon{width:48px;height:48px;border:1px solid #111;border-radius:10px;margin-bottom:24px;display:grid;place-items:center}.plane-icon svg{display:block}.meme{border:1px solid var(--line);background:#fafafa;margin-top:24px;padding:18px}.meme svg{width:100%;height:auto;display:block}.gov-highlight{background:#e7f5ff;font-weight:650}.ref-note{font-size:11px;color:var(--secondary);margin-top:12px}.question-list{border-top:1px solid var(--line);margin-top:28px}.question-list div{padding:18px 0;border-bottom:1px solid var(--line);font-size:22px;letter-spacing:-.02em}@media(max-width:900px){.intro-grid{grid-template-columns:1fr}.plane-card{border-right:0;border-bottom:1px solid var(--line)}}
 [data-title="Workflow"] h2{font-size:54px;margin:16px 0 8px}[data-title="Workflow"] .figure svg{height:62vh}
 [data-title="Title"] h1{font-size:clamp(46px,6vw,82px);margin:28px 0 16px}[data-title="Title"] .plane-card{min-height:150px;padding:18px 22px}[data-title="Title"] .black{padding:20px 24px;margin-top:20px}.meme{padding:10px}.meme svg{width:min(720px,100%);margin:0 auto}.question-list div{padding:12px 0;font-size:19px}
 </style>
@@ -91,9 +91,9 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <h1>ONE for tablet manufacturing.</h1>
 <p class="lede">ONE is the Operational Network for Execution. It coordinates warehouse, manufacturing, and quality control for small-molecule oral solid dose production.</p>
 <div class="intro-grid">
-<div class="plane-card"><div class="plane-icon">WMS</div><b>Warehouse</b><span>Inventory, lot status, picking, staging, and warehouse handover.</span></div>
-<div class="plane-card"><div class="plane-icon">MES</div><b>Manufacturing</b><span>Batch execution, equipment suitability, process evidence, and material use.</span></div>
-<div class="plane-card"><div class="plane-icon">LIMS</div><b>Quality control</b><span>Sample receipt, testing, review, result status, and quality evidence.</span></div>
+<div class="plane-card"><div class="plane-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3V10z"/><path d="M8 20v-7h8v7"/><path d="M8 16.5h8"/></svg></div><b>Warehouse</b><span>Inventory, lot status, picking, staging, and warehouse handover.</span></div>
+<div class="plane-card"><div class="plane-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9l5 3.2V9l5 3.2V9l5 3.2V21"/><path d="M17 6h3v4"/></svg></div><b>Manufacturing</b><span>Batch execution, equipment suitability, process evidence, and material use.</span></div>
+<div class="plane-card"><div class="plane-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.6 17a2.3 2.3 0 0 0 2 3.4h8.8a2.3 2.3 0 0 0 2-3.4l-4.9-8.8V3"/><path d="M7.2 14.5h9.6"/></svg></div><b>Quality control</b><span>Sample receipt, testing, review, result status, and quality evidence.</span></div>
 </div>
 <div class="black"><strong>ONE · Operational Network for Execution</strong><p>One coordination layer. Three operating planes. One shared handover record.</p></div>
 </div>
@@ -135,7 +135,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-meta"><span><strong>04</strong> · System diagram</span><span>Required artifact</span></div>
 <h2>ONE system view.</h2>
 <div class="figure">__ARCH__</div>
-<div class="figure-note"><span>Numbered arrows show the operating sequence. Reference: ISA-95 and ISPE Baseline Guide Volume 8.</span><span><a href="diagrams/current/architecture-one-system.excalidraw">Editable source</a></span></div>
+<div class="figure-note"><span>Labeled arrows show the operating flow. Reference: ISA-95 and ISPE Baseline Guide Volume 8.</span><span><a href="excalidraw/architecture-one-system.excalidraw">Editable source</a></span></div>
 </div>
 </section>
 
@@ -144,7 +144,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-meta"><span><strong>05</strong> · Scope</span><span>Manufacturing plane</span></div>
 <h2>We focus on manufacturing.</h2>
 <div class="figure">__FOCUS__</div>
-<div class="figure-note"><span>Warehouse and QC stay connected, but the manufacturing plane is the scope of this proposal.</span><span><a href="diagrams/current/architecture-one-manufacturing-focus.excalidraw">Editable source</a></span></div>
+<div class="figure-note"><span>Warehouse and QC stay connected, but the manufacturing plane is the scope of this proposal.</span><span><a href="excalidraw/architecture-one-manufacturing-focus.excalidraw">Editable source</a></span></div>
 </div>
 </section>
 
@@ -184,7 +184,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-meta"><span><strong>08</strong> · End-to-end workflow</span><span>Required artifact</span></div>
 <h2>One batch. One connected flow.</h2>
 <div class="figure">__E2E__</div>
-<div class="figure-note"><span>One connected workflow. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="diagrams/current/tablet-simple-e2e.excalidraw">Editable source</a></span></div>
+<div class="figure-note"><span>One connected workflow. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="excalidraw/tablet-simple-e2e.excalidraw">Editable source</a></span></div>
 <p class="ref-note">Pilot: prove one material handover and one sample return. Scale-up: repeat the same handover pattern. Industry need: a shared handover schema for scan, seal, airlock, task, and result events.</p>
 </div>
 </section>
@@ -244,9 +244,6 @@ const h=parseInt((location.hash||'').replace(/^#s?/,''),10);if(h)show(h-1);else 
 </html>
 '''
 html=html.replace('__ARCH__',arch).replace('__FOCUS__',focus).replace('__E2E__',e2e)
-out=root/'index.html'
+out=root/'tablet-presentation.html'
 out.write_text(html)
-newest=root/'NEWEST-tablet-presentation.html'
-newest.write_text(html)
 print('written',out,'bytes',out.stat().st_size)
-print('written',newest,'bytes',newest.stat().st_size)
