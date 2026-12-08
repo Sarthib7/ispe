@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manufacturing Plug-and-Produce Control Point</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142033;
+      --muted: #526276;
+      --soft: #718096;
+      --line: #d8e0e8;
+      --panel: #ffffff;
+      --wash: #f3f6f9;
+      --accent: #c63d32;
+      --accent-dark: #962a23;
+      --accent-soft: #fff0ee;
+      --blue: #246b8f;
+      --blue-soft: #eaf4f8;
+      --green: #2b745d;
+      --green-soft: #eaf6f1;
+      --amber: #9a6415;
+      --amber-soft: #fff6e5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #dce4ec;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .frame {
+      width: min(1600px, 100vw);
+      background: var(--wash);
+      box-shadow: 0 24px 70px rgba(20, 32, 51, 0.18);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    text {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      fill: var(--ink);
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      fill: var(--accent);
+    }
+
+    .title {
+      font-size: 39px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      fill: var(--muted);
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      fill: var(--soft);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .card-copy {
+      font-size: 12.5px;
+      fill: var(--muted);
+    }
+
+    .small {
+      font-size: 11.5px;
+      fill: var(--muted);
+    }
+
+    .tiny {
+      font-size: 10.5px;
+      fill: var(--soft);
+    }
+
+    .chip-text {
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .step-number {
+      font-size: 12px;
+      font-weight: 800;
+      fill: white;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .step-owner {
+      font-size: 10.5px;
+      fill: var(--muted);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media print {
+      body { background: white; }
+      .frame { box-shadow: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<main class="frame" aria-label="Manufacturing plug-and-produce architecture visual">
+<svg viewBox="0 0 1600 900" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Manufacturing Plug-and-Produce Control Point</title>
+  <desc id="svg-desc">A vendor-neutral manufacturing architecture connecting systems of record, a thin orchestration layer, fleet control, robots, facility systems, workflows, exceptions, and a pilot path.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#718096"></path>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c63d32"></path>
+    </marker>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e5ebf1" stroke-width="1"></path>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f3f6f9"></rect>
+  <rect width="1600" height="900" fill="url(#grid)" opacity="0.55"></rect>
+  <circle cx="1510" cy="70" r="190" fill="#fff0ee" opacity="0.72"></circle>
+  <circle cx="80" cy="850" r="210" fill="#eaf4f8" opacity="0.74"></circle>
+
+  <!-- Header -->
+  <text x="70" y="57" class="eyebrow">ISPE HACKATHON · MANUFACTURING</text>
+  <text x="70" y="103" class="title">Plug-and-Produce Control Point</text>
+  <text x="70" y="134" class="subtitle">MES remains the system of record. A thin coordination layer connects warehouse, manufacturing, and quality.</text>
+
+  <rect x="1242" y="43" width="288" height="46" rx="23" fill="#ffffff" stroke="#d8e0e8"></rect>
+  <circle cx="1267" cy="66" r="5" fill="#c63d32"></circle>
+  <text x="1281" y="70" class="chip-text">Vendor-neutral · audit-ready</text>
+
+  <!-- Legend -->
+  <g transform="translate(1124 110)">
+    <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#526276" stroke-width="1.5"></circle>
+    <text x="12" y="4" class="tiny">System of record</text>
+    <circle cx="128" cy="0" r="5" fill="#c63d32"></circle>
+    <text x="140" y="4" class="tiny">Coordination</text>
+    <circle cx="240" cy="0" r="5" fill="#246b8f"></circle>
+    <text x="252" y="4" class="tiny">Execution</text>
+    <circle cx="334" cy="0" r="5" fill="#2b745d"></circle>
+    <text x="346" y="4" class="tiny">Human proof</text>
+  </g>
+
+  <!-- Main panels -->
+  <rect x="70" y="170" width="330" height="390" rx="18" fill="#ffffff" stroke="#d8e0e8"></rect>
+  <text x="94" y="202" class="panel-title">TRUSTED SYSTEMS</text>
+  <text x="94" y="222" class="small">Each remains authoritative in its own domain.</text>
+
+  <rect x="92" y="242" width="286" height="60" rx="12" fill="#ffffff" stroke="#cbd5df"></rect>
+  <text x="112" y="267" class="card-title">ERP</text>
+  <text x="112" y="286" class="card-copy">Enterprise plan · material master</text>
+
+  <rect x="92" y="316" width="286" height="104" rx="12" fill="#fff0ee" stroke="#c63d32" stroke-width="1.5"></rect>
+  <rect x="92" y="316" width="6" height="104" rx="3" fill="#c63d32"></rect>
+  <text x="112" y="341" class="card-title">MES · manufacturing record</text>
+  <text x="112" y="361" class="card-copy">Production order · recipe / BOM</text>
+  <text x="112" y="379" class="card-copy">Batch context · equipment state</text>
+  <text x="112" y="397" class="card-copy">Electronic production record</text>
+
+  <rect x="92" y="435" width="286" height="60" rx="12" fill="#ffffff" stroke="#cbd5df"></rect>
+  <text x="112" y="460" class="card-title">WMS</text>
+  <text x="112" y="479" class="card-copy">Inventory · pick status · staging</text>
+
+  <rect x="92" y="509" width="286" height="42" rx="12" fill="#ffffff" stroke="#cbd5df"></rect>
+  <text x="112" y="535" class="card-title">LIMS <tspan class="card-copy" font-weight="400">· tests, status, results</tspan></text>
+
+  <!-- Arrow into orchestrator -->
+  <line x1="400" y1="365" x2="492" y2="365" stroke="#718096" stroke-width="2.5" marker-end="url(#arrow)"></line>
+  <rect x="399" y="318" width="94" height="28" rx="14" fill="#ffffff" stroke="#d8e0e8"></rect>
+  <text x="417" y="337" class="tiny" font-weight="750">API / events</text>
+  <rect x="402" y="388" width="88" height="28" rx="14" fill="#eaf4f8"></rect>
+  <text x="424" y="407" class="tiny" font-weight="750" fill="#246b8f">ISA-95</text>
+
+  <!-- Orchestrator -->
+  <rect x="500" y="170" width="520" height="390" rx="18" fill="#ffffff" stroke="#c63d32" stroke-width="1.6"></rect>
+  <text x="528" y="202" class="panel-title" fill="#c63d32">SHARED COORDINATION</text>
+  <text x="528" y="222" class="small">Thin workflow broker. Not another monolith.</text>
+
+  <rect x="528" y="243" width="464" height="240" rx="16" fill="#fff0ee" stroke="#efc6c1"></rect>
+  <text x="760" y="272" text-anchor="middle" class="section-title">Cross-functional orchestrator</text>
+
+  <g>
+    <rect x="552" y="294" width="202" height="72" rx="12" fill="#ffffff" stroke="#e5b8b3"></rect>
+    <text x="572" y="320" class="card-title">Normalize demand</text>
+    <text x="572" y="340" class="card-copy">Shared transport objects</text>
+
+    <rect x="766" y="294" width="202" height="72" rx="12" fill="#ffffff" stroke="#e5b8b3"></rect>
+    <text x="786" y="320" class="card-title">Explain priority</text>
+    <text x="786" y="340" class="card-copy">Risk, time, line impact</text>
+
+    <rect x="552" y="382" width="202" height="72" rx="12" fill="#ffffff" stroke="#e5b8b3"></rect>
+    <text x="572" y="408" class="card-title">Handover contract</text>
+    <text x="572" y="428" class="card-copy">Actor, asset, location, proof</text>
+
+    <rect x="766" y="382" width="202" height="72" rx="12" fill="#ffffff" stroke="#e5b8b3"></rect>
+    <text x="786" y="408" class="card-title">Event evidence</text>
+    <text x="786" y="428" class="card-copy">Append-only operational log</text>
+  </g>
+
+  <rect x="552" y="501" width="416" height="36" rx="18" fill="#ffffff" stroke="#e5b8b3"></rect>
+  <circle cx="574" cy="519" r="5" fill="#2b745d"></circle>
+  <text x="588" y="523" class="small" font-weight="700">HITL scan or e-sign where a trained person must decide</text>
+
+  <!-- Arrow into execution -->
+  <line x1="1020" y1="365" x2="1112" y2="365" stroke="#718096" stroke-width="2.5" marker-end="url(#arrow)"></line>
+  <rect x="1012" y="318" width="108" height="28" rx="14" fill="#ffffff" stroke="#d8e0e8"></rect>
+  <text x="1028" y="337" class="tiny" font-weight="750">mission request</text>
+
+  <!-- Execution -->
+  <rect x="1120" y="170" width="410" height="390" rx="18" fill="#ffffff" stroke="#d8e0e8"></rect>
+  <text x="1148" y="202" class="panel-title">CONTROLLED EXECUTION</text>
+  <text x="1148" y="222" class="small">Execution stays local, safe, and equipment-specific.</text>
+
+  <rect x="1148" y="242" width="354" height="70" rx="12" fill="#eaf4f8" stroke="#a9cfdd"></rect>
+  <text x="1168" y="268" class="card-title">Fleet manager</text>
+  <text x="1168" y="288" class="card-copy">Dispatch · traffic · battery · replanning</text>
+
+  <line x1="1325" y1="312" x2="1325" y2="342" stroke="#246b8f" stroke-width="2.2" marker-end="url(#arrow)"></line>
+  <rect x="1350" y="319" width="118" height="26" rx="13" fill="#ffffff" stroke="#a9cfdd"></rect>
+  <text x="1366" y="337" class="tiny" font-weight="750" fill="#246b8f">VDA 5050</text>
+
+  <rect x="1148" y="346" width="354" height="64" rx="12" fill="#ffffff" stroke="#cbd5df"></rect>
+  <circle cx="1172" cy="378" r="10" fill="#246b8f"></circle>
+  <text x="1192" y="373" class="card-title">AMR / AGV</text>
+  <text x="1192" y="392" class="card-copy">Transport execution and mission state</text>
+
+  <rect x="1148" y="425" width="354" height="60" rx="12" fill="#ffffff" stroke="#cbd5df"></rect>
+  <text x="1168" y="450" class="card-title">Facility control</text>
+  <text x="1168" y="469" class="card-copy">Doors · lifts · automated airlocks</text>
+
+  <rect x="1148" y="499" width="354" height="52" rx="12" fill="#ffffff" stroke="#cbd5df"></rect>
+  <text x="1168" y="522" class="card-title">Line equipment <tspan class="card-copy" font-weight="400">· load, unload, status</tspan></text>
+
+  <!-- OPC UA feedback -->
+  <path d="M 1148 515 C 1065 515, 1032 494, 997 474" fill="none" stroke="#246b8f" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#arrow)"></path>
+  <rect x="1028" y="493" width="82" height="26" rx="13" fill="#eaf4f8"></rect>
+  <text x="1048" y="511" class="tiny" font-weight="750" fill="#246b8f">OPC UA</text>
+
+  <!-- Digital twin handover strip -->
+  <rect x="500" y="574" width="1030" height="44" rx="22" fill="#ffffff" stroke="#d8e0e8"></rect>
+  <text x="526" y="601" class="small" font-weight="750">Digital-twin handover addresses</text>
+  <text x="786" y="601" class="small mono" fill="#246b8f">line_1.filler_1.infeed_1</text>
+  <text x="1002" y="601" class="small" fill="#718096">→</text>
+  <text x="1024" y="601" class="small mono" fill="#246b8f">airlock_2.cleanroom_side.cart_1</text>
+  <text x="1320" y="601" class="small" fill="#718096">→</text>
+  <text x="1342" y="601" class="small mono" fill="#246b8f">qc_receiving.bench_1</text>
+
+  <!-- Bottom panels -->
+  <rect x="70" y="638" width="820" height="220" rx="18" fill="#ffffff" stroke="#d8e0e8"></rect>
+  <text x="96" y="672" class="section-title">End-to-end workflow</text>
+  <text x="96" y="693" class="small">Every state change creates evidence. Every exception has a named owner.</text>
+
+  <line x1="128" y1="751" x2="820" y2="751" stroke="#d8e0e8" stroke-width="4" stroke-linecap="round"></line>
+  <g>
+    <circle cx="128" cy="751" r="15" fill="#c63d32"></circle><text x="128" y="756" text-anchor="middle" class="step-number">1</text>
+    <circle cx="243" cy="751" r="15" fill="#c63d32"></circle><text x="243" y="756" text-anchor="middle" class="step-number">2</text>
+    <circle cx="358" cy="751" r="15" fill="#246b8f"></circle><text x="358" y="756" text-anchor="middle" class="step-number">3</text>
+    <circle cx="473" cy="751" r="15" fill="#2b745d"></circle><text x="473" y="756" text-anchor="middle" class="step-number">4</text>
+    <circle cx="588" cy="751" r="15" fill="#c63d32"></circle><text x="588" y="756" text-anchor="middle" class="step-number">5</text>
+    <circle cx="703" cy="751" r="15" fill="#246b8f"></circle><text x="703" y="756" text-anchor="middle" class="step-number">6</text>
+    <circle cx="818" cy="751" r="15" fill="#2b745d"></circle><text x="818" y="756" text-anchor="middle" class="step-number">7</text>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="128" y="788" class="step-title">Demand</text><text x="128" y="806" class="step-owner">MES</text>
+    <text x="243" y="788" class="step-title">Stage</text><text x="243" y="806" class="step-owner">WMS</text>
+    <text x="358" y="788" class="step-title">Move</text><text x="358" y="806" class="step-owner">Fleet + AMR</text>
+    <text x="473" y="788" class="step-title">Verify</text><text x="473" y="806" class="step-owner">Manufacturing</text>
+    <text x="588" y="788" class="step-title">Consume + sample</text><text x="588" y="806" class="step-owner">MES + operator</text>
+    <text x="703" y="788" class="step-title">Test</text><text x="703" y="806" class="step-owner">QC / LIMS</text>
+    <text x="818" y="788" class="step-title">Result</text><text x="818" y="806" class="step-owner">Quality + MES</text>
+  </g>
+
+  <rect x="920" y="638" width="330" height="220" rx="18" fill="#ffffff" stroke="#d8e0e8"></rect>
+  <text x="946" y="672" class="section-title">Failure paths</text>
+
+  <rect x="946" y="694" width="278" height="66" rx="12" fill="#fff6e5" stroke="#e6c994"></rect>
+  <text x="966" y="718" class="card-title" fill="#9a6415">Wrong material</text>
+  <text x="966" y="738" class="card-copy">Scan mismatch → reject → controlled return</text>
+
+  <rect x="946" y="774" width="278" height="60" rx="12" fill="#fff0ee" stroke="#e5b8b3"></rect>
+  <text x="966" y="798" class="card-title" fill="#c63d32">Blocked route</text>
+  <text x="966" y="818" class="card-copy">Replan → human courier → deviation if late</text>
+
+  <rect x="1280" y="638" width="250" height="220" rx="18" fill="#ffffff" stroke="#d8e0e8"></rect>
+  <text x="1306" y="672" class="section-title">First pilot</text>
+  <text x="1306" y="700" class="small">One line</text>
+  <text x="1306" y="724" class="small">One AMR</text>
+  <text x="1306" y="748" class="small">One airlock</text>
+  <text x="1306" y="772" class="small">One lab endpoint</text>
+  <rect x="1304" y="794" width="196" height="38" rx="19" fill="#eaf6f1"></rect>
+  <text x="1324" y="818" class="chip-text" fill="#2b745d">Scale by configuration</text>
+
+  <!-- Footer claim -->
+  <text x="70" y="884" class="tiny">Standards gap to name: business-level transport-order and handover semantics across WMS, MES, LIMS, and fleet orchestration.</text>
+</svg>
+</main>
+</body>
+</html>

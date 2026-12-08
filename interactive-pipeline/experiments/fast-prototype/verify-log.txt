@@ -1,0 +1,40 @@
+== open ==
+  file:///Users/sarthiborkar/Desktop/ISPE/anatomy-pipeline-fast/index.html
+✓ Done
+✓ Done
+== console errors ==
+== console messages ==
+== initial state (1440x900) ==
+"{\"svgCount\":1,\"readout\":\"order.released · Architecture One intake: order, batch, equipment and warehouse readiness checks\",\"scrollWidth\":1440,\"innerWidth\":1440,\"overflowX\":false,\"dupIds\":[]}"
+== arrow keys step through all states ==
+"done"
+"{\"trace\":[{\"now\":\"1\",\"state\":\"wms.stock_checked\"},{\"now\":\"2\",\"state\":\"airlock.material_staged\"},{\"now\":\"3\",\"state\":\"mes.mission_started\"},{\"now\":\"4\",\"state\":\"task1.retrieve_material\"},{\"now\":\"5\",\"state\":\"task2.verify_dispense\"},{\"now\":\"6\",\"state\":\"task3.compress_execute\"},{\"now\":\"7\",\"state\":\"sample.in_transit\"},{\"now\":\"8\",\"state\":\"lims.result_returned\"},{\"now\":\"9\",\"state\":\"architectureone.records_closed\"},{\"now\":\"9\",\"state\":\"architectureone.records_closed\"},{\"now\":\"9\",\"state\":\"architectureone.records_closed\"},{\"now\":\"9\",\"state\":\"architectureone.records_closed\"}],\"home\":\"0\",\"end\":\"9\"}"
+== shuttle transform at End (step 10, home return) ==
+"translate(-289.5 -149.1)"
+== go to step 3 (airlock) and check doors + shuttle motion ==
+"step3"
+"{\"readout\":\"airlock.material_staged · Flee\",\"outerDoor\":\"translate(0 -25.74)\",\"innerDoor\":null,\"shuttle\":\"translate(-187 -96.31)\",\"chip\":0}"
+✓ Screenshot saved to /Users/sarthiborkar/Desktop/ISPE/anatomy-pipeline-fast/shots/step3-airlock.png
+== step 7 compress: tablets and press screens ==
+"step7"
+"{\"readout\":\"task3.compress_execute · Task \",\"tablets\":\"1\",\"granScreen\":\"62 Nm 3.1%\",\"pressScreen\":\"12.4 kN\",\"activeStations\":[\"granulation\",\"press\"]}"
+✓ Screenshot saved to /Users/sarthiborkar/Desktop/ISPE/anatomy-pipeline-fast/shots/step7-compress.png
+== step 10 records closed ==
+"end"
+"{\"readout\":\"architectureone.records_closed · Events, test\",\"returnLink\":true,\"qcVial\":\"1\",\"chip\":5}"
+✓ Screenshot saved to /Users/sarthiborkar/Desktop/ISPE/anatomy-pipeline-fast/shots/step10-closed.png
+== buttons ==
+"{\"afterNext\":\"1\",\"afterPrev\":\"0\",\"prevDisabled\":true}"
+== errors after interaction ==
+== mobile 390x844 overflow ==
+✓ Done
+"{\"scrollWidth\":390,\"innerWidth\":390,\"overflowX\":false}"
+✓ Screenshot saved to /Users/sarthiborkar/Desktop/ISPE/anatomy-pipeline-fast/shots/mobile-390.png
+== mobile readout compact ==
+"order.released · order intake"
+== back to desktop for final shot ==
+✓ Done
+"ok"
+"{\"overflowX1440\":false,\"sw\":1440}"
+✓ Screenshot saved to /Users/sarthiborkar/Desktop/ISPE/anatomy-pipeline-fast/shots/desktop-final.png
+== done ==

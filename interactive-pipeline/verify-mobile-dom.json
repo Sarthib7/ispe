@@ -1,0 +1,4 @@
+[
+  ["wait", 600],
+  ["eval", "JSON.stringify((()=>{const items=[...document.querySelectorAll('.stepper li')];return {stepperItems:items.length,visibleStepperItems:items.filter(el=>getComputedStyle(el).display!=='none').length,overflowX:document.documentElement.scrollWidth>document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,compactReadout:document.querySelector('[data-readout]').textContent}})())"]
+]

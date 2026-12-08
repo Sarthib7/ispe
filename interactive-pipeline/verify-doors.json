@@ -1,0 +1,18 @@
+[
+  ["wait", 600],
+  ["key", "ArrowRight"],
+  ["wait", 150],
+  ["until", "!document.querySelector('[data-readout]').textContent.includes('in_transit')", 8000],
+  ["key", "ArrowRight"],
+  ["wait", 150],
+  ["until", "!document.querySelector('[data-readout]').textContent.includes('in_transit')", 8000],
+  ["wait", 1000],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'step 3 airlock',readout:q('[data-readout]').textContent,now:q('.iso-stage').getAttribute('aria-valuenow'),outer:q('[data-part=\"outer-door\"]').getAttribute('transform'),inner:q('[data-part=\"inner-door\"]').getAttribute('transform'),activeStations:[...document.querySelectorAll('.station.is-active')].map(x=>x.dataset.station),liveLinks:[...document.querySelectorAll('.data-link.is-live')].map(x=>x.dataset.link)}})())"],
+  ["shot", "shots/verify-step3-airlock.png"],
+  ["key", "ArrowRight"],
+  ["wait", 150],
+  ["until", "!document.querySelector('[data-readout]').textContent.includes('in_transit')", 8000],
+  ["wait", 1000],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'step 4 MES delivery',readout:q('[data-readout]').textContent,now:q('.iso-stage').getAttribute('aria-valuenow'),outer:q('[data-part=\"outer-door\"]').getAttribute('transform'),inner:q('[data-part=\"inner-door\"]').getAttribute('transform'),activeStations:[...document.querySelectorAll('.station.is-active')].map(x=>x.dataset.station),liveLinks:[...document.querySelectorAll('.data-link.is-live')].map(x=>x.dataset.link)}})())"],
+  ["shot", "shots/verify-step4-mes.png"]
+]

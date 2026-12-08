@@ -1,0 +1,155 @@
+ISPE hackathon narrative plan
+Team One
+Small molecule oral solid dose tablet manufacturing
+
+Core thesis
+The robot is visible. The operational control model is the innovation.
+BatchBridge coordinates handovers across warehouse, manufacturing, and QC. MES, WMS, and LIMS keep authority.
+
+Opening hook
+"The batch is ready. The handover is not."
+
+
+SYSTEM NAME IDEAS
+
+1. BatchBridge. Clear and memorable. It names the main problem: failed handovers between systems and teams.
+2. BatchConductor. Emphasizes orchestration across warehouse, manufacturing, and QC.
+3. HandoverHub. Emphasizes the shared control point for material and sample transfer.
+4. LotLink. Emphasizes identity, custody, and traceability.
+5. ClearBatch. Emphasizes visibility and current batch status.
+
+Recommendation: BatchBridge.
+It is the easiest name for judges to remember. It supports the core message: BatchBridge does not replace MES, WMS, or LIMS. It connects them through explicit handovers. Treat this as a hackathon presentation name until a formal name screen is done.
+
+
+RECOMMENDED DECK STRUCTURE: 10 SLIDES FOR 10 MINUTES
+
+Slide 1. The Batch Waits
+Time: 0:00 to 0:45.
+Speaker intent: Open with the cost of waiting, not with architecture. Introduce Team One and BatchBridge as the coordination layer that makes warehouse, manufacturing, and QC move as one batch.
+On-slide line: "The batch is ready. The handover is not."
+
+Slide 2. Where Time Is Lost
+Time: 0:45 to 1:40.
+Speaker intent: Show the pain before the solution. Make the judges see that each system works locally while the batch loses time, traceability, and ownership at the boundaries.
+
+Slide 3. What We Built
+Time: 1:40 to 2:25.
+Speaker intent: Introduce BatchBridge as a coordination and visibility layer, not another monolithic platform. State the boundary early: MES, WMS, and LIMS keep their authority.
+
+Slide 4. System Diagram
+Time: 2:25 to 3:25.
+Speaker intent: Walk left to right through order intake, warehouse, manufacturing, QC, and physical execution. Name the trusted source for each piece of information as you pass each system.
+
+Slide 5. One Batch End To End
+Time: 3:25 to 4:55.
+Speaker intent: Tell one batch story from order creation through material movement, dispensing, processing, sampling, QC, and release decision. Keep the story linear and use the workflow as a map, not as a wall of boxes.
+
+Slide 6. When Things Go Wrong
+Time: 4:55 to 6:10.
+Speaker intent: Use two exceptions only: wrong material reaches the line, and granulation line A becomes unavailable. Show detect, contain, decide, and recover so the judges see safe control.
+
+Slide 7. Who Owns What
+Time: 6:10 to 7:10.
+Speaker intent: This is the clear responsibilities slide. Use the judging words aloud: manufacturing owns value, QA owns quality and safety, IT/OT owns interoperability and feasibility, automation owns safe recovery, and site leadership owns people, adoption, and scope.
+
+Slide 8. Pilot To Scale
+Time: 7:10 to 8:05.
+Speaker intent: Use one controlled slice: one compression line, one airlock, one courier or AMR, one dispensing step, and one IPC sample path. Scale only by configuration after three gates pass: evidence works, tasks work, and people accept it.
+
+Slide 9. Suppliers And Standards
+Time: 8:05 to 8:55.
+Speaker intent: Recommend suppliers as examples, not dependencies. Ask every supplier and industry group to prove shared task states, custody transfer, airlock events, replay behavior, and the MES orchestration boundary in reference tests.
+
+Slide 10. Thank You. What Did We Miss?
+Time: 8:55 to 10:00.
+Speaker intent: Close by inviting critique, not by repeating the architecture. Use the meme to lower the temperature, then ask judges which handover they would test first.
+
+For a 9-slide version, merge slide 3 into slide 4. Keep all other titles unchanged.
+
+
+PAIN POINTS FOR SLIDE 2
+
+Use only these five:
+
+- WMS, MES, and LIMS see only their own parts of the batch.
+- Material waits at airlocks.
+- Samples lose priority.
+- Operators reconstruct events manually.
+- Exceptions have unclear owners.
+
+
+WORKFLOW BEATS FOR SLIDE 5
+
+Order created. WMS confirms approved material. MES confirms recipe, equipment, cleaning, calibration, and batch readiness. Material moves through the airlock with identity and custody events. MES runs dispensing, granulation, blending, compression, and coating or inspection where required. The IPC sample moves to QC with chain of custody and priority. LIMS returns sample status and reviewed results. QA or the authorized quality role makes the batch decision in the regulated record.
+
+
+RESPONSIBILITY WORDING FOR SLIDE 7
+
+Use this compact table:
+
+Owner | Responsibility | Judging proof
+Manufacturing | Batch impact, line readiness, task execution, material use | Value
+Warehouse | Stock truth, picking, staging, handover proof | End-to-end thinking
+QC | Sample receipt, test validity, result review | Quality and safety
+QA | Deviation disposition, procedure control, acceptance | Quality and safety
+Automation and IT/OT | Interfaces, event quality, recovery, cybersecurity, support | Interoperability and feasibility
+Site leadership | Training, communication, decision rights, acceptance | People and scope
+
+Say this line with the table:
+"The table proves clarity and clear responsibilities. Each decision has one owner, one system of record, and one visible handover."
+
+Training line:
+"Train by role and by exception. Practice wrong-material rejection, airlock failure, equipment escalation, human fallback, and record review."
+
+
+PILOT AND ROADMAP FOR SLIDE 8
+
+Pilot slice: one compression line, one warehouse staging point, one material airlock, one AMR or controlled courier, one dispensing step, and one IPC sample path to QC.
+
+Gate 1. Evidence works. Every tote and sample transfer has identity, status, time, location, actor, result, and reason code.
+Gate 2. Tasks work. MES mission, logistics tasks, exception escalation, fleet execution, and review by exception run without manual reconstruction.
+Gate 3. People accept it. Operators, warehouse staff, QC, automation, and QA can explain the state model and their decision rights.
+
+Scale rule: add another line, material type, robot, or airlock by configuration. Do not add another point-to-point integration.
+
+
+SUPPLIERS AND STANDARDS FOR SLIDE 9
+
+Primary recommendations:
+
+1. Define shared transport and manufacturing task states, reason codes, idempotent events, and replay behavior.
+2. Define handover semantics for material and sample custody across WMS, MES, LIMS, orchestration, fleet managers, and airlocks.
+3. Define a standard airlock event profile for door state, interlock state, cycle ID, scan result, and release decision.
+4. Publish reference tests that suppliers must pass before site implementation.
+5. Define the MES orchestration boundary so GMP batch decisions do not move into logistics tools.
+
+Use supplier products only as examples. Possible examples are SAP EWM or the existing WMS, Körber PAS-X or Siemens Opcenter Execution Pharma for MES, LabWare for LIMS, AVEVA PI System or the existing historian for operations data, and MiR or another AMR supplier for the pilot. Do not make the architecture depend on one product.
+
+
+REFERENCE PLACEMENT
+
+Do not use a separate references slide. Use small source footers only.
+
+Slide 4 footer: Reference basis: ISPE GAMP MES, ISPE GxP Process Control Systems, Plug and Produce.
+Slide 7 footer: Reference basis: ISPE Pharma 4.0 and APQ Cultural Excellence.
+Slide 9 footer: Reference basis: ISA-95, OPC UA, SiLA 2, VDA 5050.
+
+
+MEME CONCEPT FOR THE FINAL SLIDE
+
+Draw a simple inline SVG. A round white tablet sits outside a gray airlock door. The door has a red interlock light and a small clock. The tablet has two dot eyes and a flat mouth. Speech bubble: "I was ready two shifts ago."
+
+Caption below the drawing:
+"The process was fast. The handover was not."
+
+Keep the meme small on the right side of the final slide. Do not use a meme template or external image.
+
+
+CUT LIST
+
+- Cut the separate references slide.
+- Cut extra exceptions beyond the two required examples.
+- Cut detailed supplier comparisons.
+- Cut repeated architecture views.
+- Cut acronym explanations unless a judge asks during questions.

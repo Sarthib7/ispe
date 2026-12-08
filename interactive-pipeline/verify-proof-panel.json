@@ -1,0 +1,9 @@
+[
+  ["wait", 600],
+  ["scroll", "[data-step-button='5']"],
+  ["click", "[data-step-button='5']"],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'proof panel step 6',now:q('.iso-stage').getAttribute('aria-valuenow'),title:q('[data-step-title]').textContent,proof:q('[data-step-proof]').textContent,owner:q('[data-step-owner]').textContent,exception:q('[data-step-exception]').textContent}})())"],
+  ["scroll", "[data-step-button='12']"],
+  ["click", "[data-step-button='12']"],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'proof panel step 13',now:q('.iso-stage').getAttribute('aria-valuenow'),title:q('[data-step-title]').textContent,proof:q('[data-step-proof]').textContent,owner:q('[data-step-owner]').textContent,exception:q('[data-step-exception]').textContent}})())"]
+]

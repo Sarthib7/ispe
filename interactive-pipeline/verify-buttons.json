@@ -1,0 +1,16 @@
+[
+  ["wait", 600],
+  ["scroll", "[data-action='next']"],
+  ["click", "[data-action='next']"],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'after Next button',now:q('.iso-stage').getAttribute('aria-valuenow'),stepTitle:q('[data-step-title]').textContent,prevDisabled:q('[data-action=\"prev\"]').disabled,nextDisabled:q('[data-action=\"next\"]').disabled}})())"],
+  ["click", "[data-action='prev']"],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'after Previous button',now:q('.iso-stage').getAttribute('aria-valuenow'),stepTitle:q('[data-step-title]').textContent,prevDisabled:q('[data-action=\"prev\"]').disabled,nextDisabled:q('[data-action=\"next\"]').disabled}})())"],
+  ["scroll", ".iso-stage"],
+  ["click", ".iso-stage", 0.78, 0.5],
+  ["wait", 150],
+  ["until", "!document.querySelector('[data-readout]').textContent.includes('in_transit')", 8000],
+  ["click", ".iso-stage", 0.22, 0.5],
+  ["wait", 150],
+  ["until", "!document.querySelector('[data-readout]').textContent.includes('in_transit')", 8000],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'after figure right then left click',readout:q('[data-readout]').textContent,now:q('.iso-stage').getAttribute('aria-valuenow')}})())"]
+]

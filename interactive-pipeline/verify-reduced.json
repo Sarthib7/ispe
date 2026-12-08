@@ -1,0 +1,6 @@
+[
+  ["wait", 600],
+  ["key", "End"],
+  ["wait", 600],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'reduced motion after End key',readout:q('[data-readout]').textContent,now:q('.iso-stage').getAttribute('aria-valuenow'),media:matchMedia('(prefers-reduced-motion: reduce)').matches}})())"]
+]

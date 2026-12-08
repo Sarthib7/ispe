@@ -1,0 +1,12 @@
+[
+  ["wait", 500],
+  ["scroll", "[data-step-button='9']"],
+  ["click", "[data-step-button='9']"],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'immediately after stepper click',now:q('.iso-stage').getAttribute('aria-valuenow'),stepTitle:q('[data-step-title]').textContent,copy:q('[data-step-copy]').textContent,progress:q('[data-progress-bar]').style.width}})())"],
+  ["scroll", ".iso-stage"],
+  ["wait", 150],
+  ["until", "!document.querySelector('[data-readout]').textContent.includes('in_transit')", 10000],
+  ["wait", 1200],
+  ["eval", "JSON.stringify((()=>{const q=s=>document.querySelector(s);return {label:'settled after stepper click',readout:q('[data-readout]').textContent,now:q('.iso-stage').getAttribute('aria-valuenow'),activeStations:[...document.querySelectorAll('.station.is-active')].map(x=>x.dataset.station),liveLinks:[...document.querySelectorAll('.data-link.is-live')].map(x=>x.dataset.link),transform:q('[data-part=\"carrier\"]').getAttribute('transform')}})())"],
+  ["shot", "shots/verify-step10.png"]
+]

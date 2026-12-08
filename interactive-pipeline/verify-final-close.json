@@ -1,0 +1,8 @@
+[
+  ["wait", 500],
+  ["key", "End"],
+  ["wait", 150],
+  ["until", "!document.querySelector('[data-readout]').textContent.includes('in_transit')", 10000],
+  ["wait", 1000],
+  ["shot", "shots/close-final-qc.png", ".iso-plate", 2, [800,420,330,270]]
+]
