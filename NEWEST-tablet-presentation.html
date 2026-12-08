@@ -99,11 +99,12 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <h2>Each plane works. The handovers fail.</h2>
 <div class="rule-list">
 <div class="rule-row"><span class="num">01</span><b>Material waits</b><span>The warehouse has stock, but manufacturing does not know exactly where the sealed container is.</span></div>
-<div class="rule-row"><span class="num">02</span><b>Priority is unclear</b><span>MES knows batch impact. WMS knows inventory. QC knows sample urgency. No shared view explains what should move first.</span></div>
-<div class="rule-row"><span class="num">03</span><b>Proof is fragmented</b><span>Scans, airlock states, robot events, sensor values, and sample custody live in different systems.</span></div>
-<div class="rule-row"><span class="num">04</span><b>Exceptions bounce</b><span>A wrong container or blocked granulation line crosses several teams before someone owns the decision.</span></div>
+<div class="rule-row"><span class="num">02</span><b>Valid materials can fail together</b><span>Each material can be inside specification. A bad combination of valid materials can still create a bad batch.</span></div>
+<div class="rule-row"><span class="num">03</span><b>Priority is unclear</b><span>MES knows batch impact. WMS knows inventory. QC knows sample urgency. No shared view explains what should move first.</span></div>
+<div class="rule-row"><span class="num">04</span><b>Proof is fragmented</b><span>Scans, airlock states, robot events, sensor values, and sample custody live in different systems.</span></div>
+<div class="rule-row"><span class="num">05</span><b>Exceptions bounce</b><span>A wrong container or blocked granulation line crosses several teams before someone owns the decision.</span></div>
 </div>
-<div class="band"><strong>Result</strong><p>Operators reconstruct events manually. The site loses time even when every local system is working.</p></div>
+<div class="band"><strong>Result</strong><p>Operators reconstruct events manually. Normal values are re-reviewed. The site loses time even when every local system is working.</p></div>
 </div>
 </section>
 
