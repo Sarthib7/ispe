@@ -210,8 +210,82 @@ def e2e_flow():
     s.parts.append('</g>')
     return s.render()
 
+
+# ---------------------------------------------------------------- manufacturing zoom
+def manufacturing_zoom():
+    s=SVG(1600,720)
+    s.eyebrow(48,40,'Manufacturing plane · zoomed view')
+    s.text(48,64,'Only manufacturing. MES decides. Orchestrated execution runs the work. Warehouse and QC connect at the edges.',12.5,MUTED)
+
+    # Edge stubs: inputs and outputs at the plane boundary.
+    s.arrow(48,560,120,560,INK,1.8)
+    s.alabel(60,540,'sealed material',anchor='start')
+    s.alabel(60,578,'from warehouse',anchor='start')
+
+    # MES authority tier.
+    s.node(280,110,1040,86,'MES · GMP authority',['recipe, material use, equipment suitability, batch execution','electronic batch record · exception decision · review by exception'],title_size=15)
+
+    # Orchestrated execution tier, accent focal.
+    s.rect(280,250,1040,142,ACCENT_TINT,ACCENT,1.5,8)
+    s.text(800,280,'Orchestrated manufacturing execution',15,ACCENT,600,SANS,'middle')
+    s.text(800,300,'one layer · transport tasks and equipment tasks · no GMP batch decisions',10,MUTED,400,MONO,'middle')
+    # three compact task-type nodes inside
+    tasks=[('Transport tasks',['airlock pickup, routing','fleet coordination']),
+           ('Equipment tasks',['line start, state proof','interlock checks']),
+           ('Scan + evidence',['identity, location, time','exception escalation'])]
+    tx=340
+    for t,sub in tasks:
+        s.node(tx,316,300,66,t,sub,title_size=11)
+        tx+=330
+
+    # Physical tier: material airlock + validated equipment.
+    s.node(120,500,220,120,'Material airlock',['sealed tote','scan identity','interlock control'],title_size=12.5)
+    s.line(138,516,138,604,INK,1.2)
+    s.line(322,516,322,604,INK,1.2)
+    s.rect(420,500,900,120,WHITE,INK,1,7)
+    s.text(870,528,'Validated batch equipment',13,INK,600,SANS,'middle')
+    chips=['Dispense','Granulate','Blend','Compress','Coat / inspect']
+    cw=138; gap=20; cx=480; cy=548
+    for i,c in enumerate(chips):
+        x=cx+i*(cw+gap)
+        s.rect(x,cy,cw,34,PAPER,INK,0.9,5)
+        s.text(x+cw/2,cy+22,c,10,INK,500,SANS,'middle')
+        if i<4:
+            s.arrow(x+cw+2,cy+17,x+cw+gap-2,cy+17,INK,1.1)
+    s.text(870,604,'scales · torque · moisture / NIR · compression force · weight · hardness · vision',9.5,MUTED,400,MONO,'middle')
+
+    # Sample out at right edge.
+    s.arrow(1320,560,1552,560,INK,1.8)
+    s.alabel(1430,540,'sealed sample')
+    s.alabel(1430,578,'to QC airlock')
+
+    # Vertical authority flow.
+    s.arrow(800,196,800,250)
+    s.alabel(812,228,'MES mission',anchor='start')
+    s.arrow(800,392,800,500,dash='4 3')
+    s.alabel(812,430,'orchestrated tasks',anchor='start')
+
+    # Material airlock into equipment.
+    s.arrow(340,560,420,560,INK,1.8)
+    s.alabel(380,540,'entry proof')
+
+    # Delivery scan back into execution.
+    s.parts.append(f'<polyline points="230,500 230,321 280,321" fill="none" stroke="{MUTED}" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ah)"/>')
+    s.alabel(240,290,'delivery scan',anchor='start')
+
+    # Boundary stubs to ONE at top.
+    s.arrow(560,88,560,110,dash='4 3')
+    s.alabel(560,82,'production order + equipment readiness from ONE')
+    s.arrow(1040,110,1040,88,dash='4 3')
+    s.alabel(1052,104,'batch status + evidence to ONE',anchor='start')
+
+    # Bottom boundary note.
+    s.line(48,668,1552,668,RULE,1)
+    s.text(48,692,'Boundary: MES decides recipe sequence and validated equipment use. Orchestrated execution runs logistics and task coordination. Humans handle physical exceptions.',11,MUTED)
+    return s.render()
+
 out=Path('/Users/sarthiborkar/Desktop/ISPE/excalidraw')
 (out/'system-editorial.svg').write_text(system_map())
-(out/'system-focus-editorial.svg').write_text(system_map(focus=True))
+(out/'system-focus-editorial.svg').write_text(manufacturing_zoom())
 (out/'e2e-editorial.svg').write_text(e2e_flow())
 print('written', (out/'system-editorial.svg').stat().st_size, (out/'e2e-editorial.svg').stat().st_size)
