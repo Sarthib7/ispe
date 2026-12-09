@@ -26,15 +26,15 @@ html='''<!doctype html>
 html,body{margin:0;padding:0;background:#111;color:var(--text);font-family:Geist,Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button{font:inherit}
 .slide{display:none;min-height:100vh;background:var(--bg);padding:44px 48px 86px}
-.slide.active{display:block}
-.slide-inner{max-width:1240px;margin:0 auto}
+.slide.active{display:flex;flex-direction:column}
+.slide-inner{max-width:1240px;margin:auto;width:100%}
 .slide-meta{display:flex;justify-content:space-between;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--secondary);font-size:14px;line-height:1.3}
 .slide-meta strong{font-weight:600;color:var(--text)}
 .compact-slide .slide-meta{padding-bottom:10px}
 .compact-slide h2{font-size:clamp(32px,3.8vw,46px);margin:10px 0 8px}
 .compact-slide .small{margin-bottom:6px;font-size:13px}
 .compact-slide .pipeline-frame{margin-top:12px}
-.compact-slide .simple-table th,.compact-slide .simple-table td{padding:9px 10px;font-size:12px}
+.compact-slide .simple-table th,.compact-slide .simple-table td{padding:11px 12px;font-size:13.5px}
 .compact-slide .band{margin-top:14px;padding:14px 18px}
 .compact-slide .band p{font-size:14px}
 .mini-row b{margin-right:8px}
@@ -48,15 +48,15 @@ p{font-size:18px;line-height:1.5;color:#242424;margin-bottom:14px;max-width:820p
 .mono{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 .grid{display:grid;gap:28px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .rule-list{border-top:1px solid var(--line);margin-top:28px}
-.rule-row{display:grid;grid-template-columns:88px 1fr 1.4fr;gap:22px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.rule-row{display:grid;grid-template-columns:88px 1fr 1.4fr;gap:22px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
 .rule-row .num{font-family:"Geist Mono",monospace;color:var(--secondary);font-size:14px;padding-top:3px}
-.rule-row b{font-size:17px;letter-spacing:-.015em}.rule-row span{color:#333;line-height:1.4;font-size:15px}
-.band{border:1px solid var(--line);background:var(--surface);padding:16px 20px;margin-top:22px}
+.rule-row b{font-size:19px;letter-spacing:-.015em}.rule-row span{color:#333;line-height:1.45;font-size:16.5px}
+.band{border:1px solid var(--line);background:var(--surface);padding:20px 24px;margin-top:26px}
 .band strong{font-size:19px;letter-spacing:-.02em}.band p{margin:6px 0 0;color:#333;font-size:16px}
-.black{background:#000;color:#fff;padding:28px;margin-top:34px}.black p{color:#d6d6d6;margin:0;max-width:none}.black strong{display:block;font-size:24px;letter-spacing:-.03em;margin-bottom:10px}
-.simple-table{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px;table-layout:fixed}
+.black{background:#000;color:#fff;padding:34px 32px;margin-top:34px}.black p{color:#d6d6d6;margin:0;max-width:none}.black strong{display:block;font-size:26px;letter-spacing:-.03em;margin-bottom:12px}
+.simple-table{width:100%;border-collapse:collapse;margin-top:28px;font-size:17px;table-layout:fixed}
 .simple-table th{text-align:left;color:var(--secondary);font-weight:500;font-size:13px;padding:0 14px 12px 0;border-bottom:1px solid #bdbdbd}
-.simple-table td{padding:12px 14px 12px 0;overflow-wrap:anywhere;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.42}
+.simple-table td{padding:15px 14px 15px 0;overflow-wrap:anywhere;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
 .simple-table td:first-child{font-weight:650}
 .figure{border:1px solid var(--line);background:#fff;margin-top:26px;overflow:auto}
 .figure svg{display:block;width:100%;height:auto;min-width:920px}
@@ -98,9 +98,9 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <p class="lede">Operational Network for Execution.<br>One connected pharma site for tablet manufacturing.</p>
 <div class="black"><strong>The challenge</strong><p>How can mobile robots move materials and samples with a clear record of each handover?</p></div>
 <div class="intro-grid" style="margin-top:22px">
-<div class="plane-card" style="min-height:120px;padding:16px 20px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3V10z"/><path d="M8 20v-7h8v7"/><path d="M8 16.5h8"/></svg></div><b style="font-size:17px">Warehouse</b><span style="font-size:13px">Pick and stage materials.</span></div>
-<div class="plane-card" style="min-height:120px;padding:16px 20px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9l5 3.2V9l5 3.2V9l5 3.2V21"/><path d="M17 6h3v4"/></svg></div><b style="font-size:17px">Manufacturing</b><span style="font-size:13px">Supply the line and send a sample.</span></div>
-<div class="plane-card" style="min-height:120px;padding:16px 20px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.6 17a2.3 2.3 0 0 0 2 3.4h8.8a2.3 2.3 0 0 0 2-3.4l-4.9-8.8V3"/><path d="M7.2 14.5h9.6"/></svg></div><b style="font-size:17px">Quality lab</b><span style="font-size:13px">Test the sample and share the result.</span></div>
+<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3V10z"/><path d="M8 20v-7h8v7"/><path d="M8 16.5h8"/></svg></div><b style="font-size:17px">Warehouse</b><span style="font-size:13px">Pick and stage materials.</span></div>
+<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9l5 3.2V9l5 3.2V9l5 3.2V21"/><path d="M17 6h3v4"/></svg></div><b style="font-size:17px">Manufacturing</b><span style="font-size:13px">Supply the line and send a sample.</span></div>
+<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.6 17a2.3 2.3 0 0 0 2 3.4h8.8a2.3 2.3 0 0 0 2-3.4l-4.9-8.8V3"/><path d="M7.2 14.5h9.6"/></svg></div><b style="font-size:17px">Quality lab</b><span style="font-size:13px">Test the sample and share the result.</span></div>
 </div>
 </div>
 </section>
