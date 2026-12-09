@@ -3,7 +3,7 @@ Monochrome ink/paper, one accent maximum, hairline rules, Geist typography."""
 from pathlib import Path
 
 INK='#1a1a1a'; MUTED='#4f5d75'; SOFT='#6b7280'; PAPER='#f5f5f5'; PAPER2='#ececec'
-RULE='rgba(26,26,26,0.14)'; ACCENT='#bf4520'; ACCENT_TINT='rgba(191,69,32,0.07)'
+RULE='rgba(26,26,26,0.14)'; ACCENT='#00649d'; ACCENT_TINT='rgba(191,69,32,0.07)'
 WHITE='#ffffff'
 SANS="Geist,system-ui,sans-serif"; MONO="'Geist Mono',ui-monospace,monospace"
 

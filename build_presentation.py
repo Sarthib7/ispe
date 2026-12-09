@@ -19,13 +19,16 @@ html='''<!doctype html>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap');
 :root{
-  --bg:#ffffff; --surface:#fafafa; --text:#000000; --secondary:#666666; --line:#e5e5e5;
-  --inverse:#000000; --inverse-text:#ffffff; --blue:#0070f3; --green:#16803c; --red:#d92d20; --amber:#946200;
+  --bg:#fefefe; --surface:#f2f2f3; --surface-blue:#e5f7fb; --text:#0a0a0a; --secondary:#58595b; --line:#d2d2d2;
+  --inverse:#0a0a0a; --inverse-text:#ffffff; --primary:#00649d; --primary-container:#0456a1; --cyan:#00aad4; --blue:#00649d; --green:#00649d; --red:#ba1a1a; --amber:#946200;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#111;color:var(--text);font-family:Geist,Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html,body{margin:0;padding:0;background:#111;color:var(--text);font-family:"proxima-nova","Proxima Nova",Geist,Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button{font:inherit}
-.slide{display:none;min-height:100vh;background:var(--bg);padding:44px 48px 86px}
+.slide{display:none;min-height:100vh;background:var(--bg);padding:44px 48px 86px;position:relative;overflow:hidden}
+.bg-factory{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.09}
+.bg-factory iframe{width:1600px;height:1000px;border:0;position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(1.15);pointer-events:none}
+.slide-inner{position:relative;z-index:1}
 .slide.active{display:flex;flex-direction:column}
 .slide-inner{max-width:1240px;margin:auto;width:100%}
 .slide-meta{display:flex;justify-content:space-between;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--secondary);font-size:14px;line-height:1.3}
@@ -39,9 +42,9 @@ button{font:inherit}
 .compact-slide .band p{font-size:14px}
 .mini-row b{margin-right:8px}
 h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(56px,7.4vw,104px);line-height:.94;letter-spacing:-.072em;font-weight:700;margin:42px 0 24px;max-width:1050px}
-h2{font-size:clamp(42px,5.2vw,72px);line-height:.98;letter-spacing:-.062em;font-weight:700;margin:30px 0 18px;max-width:1080px}
-h3{font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:650;margin-bottom:8px}
+h1{font-size:clamp(50px,6.2vw,88px);line-height:1.02;letter-spacing:-.02em;font-weight:600;color:var(--primary);margin:42px 0 24px;max-width:1050px}
+h2{font-size:clamp(38px,4.4vw,60px);line-height:1.05;letter-spacing:-.015em;font-weight:600;color:var(--primary);margin:30px 0 18px;max-width:1080px}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.01em;font-weight:600;color:var(--primary);margin-bottom:8px}
 p{font-size:18px;line-height:1.5;color:#242424;margin-bottom:14px;max-width:820px}
 .lede{font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.022em;color:#333;max-width:940px}
 .small{font-size:14px;color:var(--secondary);line-height:1.45}.tiny{font-size:12px;color:var(--secondary)}
@@ -51,14 +54,14 @@ p{font-size:18px;line-height:1.5;color:#242424;margin-bottom:14px;max-width:820p
 .rule-row{display:grid;grid-template-columns:88px 1fr 1.4fr;gap:22px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
 .rule-row .num{font-family:"Geist Mono",monospace;color:var(--secondary);font-size:14px;padding-top:3px}
 .rule-row b{font-size:19px;letter-spacing:-.015em}.rule-row span{color:#333;line-height:1.45;font-size:16.5px}
-.band{border:1px solid var(--line);background:var(--surface);padding:20px 24px;margin-top:26px}
+.band{border:1px solid var(--line);background:var(--surface-blue);padding:20px 24px;margin-top:26px;border-radius:4px}
 .band strong{font-size:19px;letter-spacing:-.02em}.band p{margin:6px 0 0;color:#333;font-size:16px}
-.black{background:#000;color:#fff;padding:34px 32px;margin-top:34px}.black p{color:#d6d6d6;margin:0;max-width:none}.black strong{display:block;font-size:26px;letter-spacing:-.03em;margin-bottom:12px}
+.black{background:var(--primary-container);color:#fff;padding:34px 32px;margin-top:34px;border-radius:4px}.black p{color:#e5f7fb;margin:0;max-width:none}.black strong{display:block;font-size:26px;letter-spacing:-.01em;margin-bottom:12px;color:#fff}
 .simple-table{width:100%;border-collapse:collapse;margin-top:28px;font-size:17px;table-layout:fixed}
 .simple-table th{text-align:left;color:var(--secondary);font-weight:500;font-size:13px;padding:0 14px 12px 0;border-bottom:1px solid #bdbdbd}
 .simple-table td{padding:15px 14px 15px 0;overflow-wrap:anywhere;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
 .simple-table td:first-child{font-weight:650}
-.figure{border:1px solid var(--line);background:#fff;margin-top:26px;overflow:auto}
+.figure{border:1px solid var(--line);background:#fff;margin-top:26px;overflow:auto;border-radius:4px}
 .figure svg{display:block;width:100%;height:auto;min-width:920px}
 .diagram-slide h2{font-size:clamp(38px,4.5vw,60px);margin:22px 0 12px}.diagram-slide .figure{margin-top:16px}.diagram-slide .figure svg{width:auto;max-width:100%;height:64vh;min-width:0;margin:0 auto}
 .figure-note{display:flex;justify-content:space-between;gap:20px;color:var(--secondary);font-size:13px;margin-top:10px}
@@ -67,23 +70,23 @@ p{font-size:18px;line-height:1.5;color:#242424;margin-bottom:14px;max-width:820p
 .flow-strip{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);margin-top:30px}
 .flow-cell{padding:18px;border-right:1px solid var(--line);min-height:132px}.flow-cell:last-child{border-right:0}
 .flow-cell b{display:block;font-size:16px;margin-bottom:8px}.flow-cell span{font-size:14px;color:#444;line-height:1.35}
-.flow-cell.accent{background:#000;color:#fff}.flow-cell.accent span{color:#d4d4d4}
-.sequence-rail{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);margin-top:30px;background:#fff}.seq{position:relative;min-height:190px;padding:20px 16px 16px;border-right:1px solid var(--line)}.seq:last-child{border-right:0}.seq:not(:last-child)::after{content:"→";position:absolute;right:10px;top:16px;font-size:14px;color:#777}.seq-num{width:30px;height:30px;border:1px solid #111;border-radius:50%;display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:11px;margin-bottom:18px}.seq b{display:block;font-size:15px;line-height:1.2;margin-bottom:9px}.seq p{font-size:12.5px;line-height:1.4;color:#444;margin:0}.seq.airlock{background:#000;color:#fff}.seq.airlock p{color:#d4d4d4}.seq.airlock .seq-num{border-color:#fff;color:#fff}.seq.airlock::after{color:#fff}
+.flow-cell.accent{background:var(--primary-container);color:#fff}.flow-cell.accent span{color:#e5f7fb}
+.sequence-rail{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);margin-top:30px;background:#fff}.seq{position:relative;min-height:190px;padding:20px 16px 16px;border-right:1px solid var(--line)}.seq:last-child{border-right:0}.seq:not(:last-child)::after{content:"→";position:absolute;right:10px;top:16px;font-size:14px;color:#777}.seq-num{width:30px;height:30px;border:1px solid #111;border-radius:50%;display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:11px;margin-bottom:18px}.seq b{display:block;font-size:15px;line-height:1.2;margin-bottom:9px}.seq p{font-size:12.5px;line-height:1.4;color:#444;margin:0}.seq.airlock{background:var(--primary-container);color:#fff}.seq.airlock p{color:#e5f7fb}.seq.airlock .seq-num{border-color:#fff;color:#fff}.seq.airlock::after{color:#fff}
 .checklist{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .checklist li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.4}
 .checklist li:before{content:"✓";font-weight:700;color:var(--green)}
 .crosslist{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .crosslist li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.4}
 .crosslist li:before{content:"×";font-weight:700;color:var(--red)}
-.quote{font-size:clamp(28px,3.5vw,46px);line-height:1.13;letter-spacing:-.045em;font-weight:650;max-width:1050px;margin-top:52px}
-.footer-nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);z-index:20;border-top:1px solid #222}
-.footer-nav button{border:1px solid #333;background:#000;color:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;font-size:13px}
-.footer-nav button:hover{background:#222}.progress{width:min(360px,32vw);height:4px;background:#333;overflow:hidden}.bar{height:100%;background:#fff;width:0%}
-.slidecount{color:#bbb;font-size:12px;min-width:64px;text-align:center;font-family:"Geist Mono",monospace}
-a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
+.quote{font-size:clamp(28px,3.5vw,46px);line-height:1.2;letter-spacing:-.015em;font-weight:600;color:var(--primary);max-width:1050px;margin-top:52px}
+.footer-nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;background:rgba(4,86,161,.96);backdrop-filter:blur(12px);z-index:20;border-top:1px solid #0456a1}
+.footer-nav button{border:1px solid rgba(255,255,255,.35);background:#0456a1;color:#fff;border-radius:3px;padding:8px 13px;cursor:pointer;font-size:13px}
+.footer-nav button:hover{background:#00649d}.progress{width:min(360px,32vw);height:4px;background:rgba(255,255,255,.25);overflow:hidden}.bar{height:100%;background:#00aad4;width:0%}
+.slidecount{color:#e5f7fb;font-size:12px;min-width:64px;text-align:center;font-family:"Geist Mono",monospace}
+a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-width:900px){.slide{padding:28px 20px 82px}.grid,.two,.three,.four{grid-template-columns:1fr}.rule-row{grid-template-columns:52px 1fr}.rule-row span{grid-column:2}.flow-strip{grid-template-columns:1fr}.flow-cell{border-right:0;border-bottom:1px solid var(--line)}.sequence-rail{grid-template-columns:1fr}.seq{border-right:0;border-bottom:1px solid var(--line);min-height:0}.seq:last-child{border-bottom:0}.figure svg{min-width:760px}.diagram-slide .figure svg{width:900px;max-width:none;height:auto;min-width:900px}.pipeline-frame{min-height:430px}.slide-meta{font-size:12px}h1{font-size:52px}h2{font-size:42px}}
-@media print{.slide{display:block;page-break-after:always;min-height:auto}.footer-nav{display:none}body{background:#fff}.pipeline-frame iframe{display:none}}
-.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:30px}.plane-card{padding:24px;min-height:190px;border-right:1px solid var(--line)}.plane-card:last-child{border-right:0}.plane-card b{display:block;font-size:22px;margin-bottom:10px}.plane-card span{color:#444;font-size:15px;line-height:1.4}.plane-icon{width:48px;height:48px;border:1px solid #111;border-radius:10px;margin-bottom:24px;display:grid;place-items:center}.plane-icon svg{display:block}.meme{border:1px solid var(--line);background:#fafafa;margin-top:24px;padding:18px}.meme svg{width:100%;height:auto;display:block}.gov-highlight{background:#e7f5ff;font-weight:650}.ref-note{font-size:11px;color:var(--secondary);margin-top:12px}.question-list{border-top:1px solid var(--line);margin-top:28px}.question-list div{padding:18px 0;border-bottom:1px solid var(--line);font-size:22px;letter-spacing:-.02em}@media(max-width:900px){.intro-grid{grid-template-columns:1fr}.plane-card{border-right:0;border-bottom:1px solid var(--line)}}
+@media print{.slide{display:block;page-break-after:always;min-height:auto}.footer-nav{display:none}body{background:#fff}.pipeline-frame iframe{display:none}.bg-factory{display:none}}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:30px}.plane-card{padding:24px;min-height:190px;border-right:1px solid var(--line)}.plane-card:last-child{border-right:0}.plane-card b{display:block;font-size:22px;margin-bottom:10px}.plane-card span{color:#444;font-size:15px;line-height:1.4}.plane-icon{width:48px;height:48px;border:1px solid #00649d;border-radius:4px;margin-bottom:24px;display:grid;place-items:center}.plane-icon svg{display:block}.meme{border:1px solid var(--line);background:#f2f2f3;margin-top:24px;padding:18px;border-radius:4px}.meme svg{width:100%;height:auto;display:block}.gov-highlight{background:#e5f7fb;font-weight:650}.ref-note{font-size:11px;color:var(--secondary);margin-top:12px}.question-list{border-top:1px solid var(--line);margin-top:28px}.question-list div{padding:18px 0;border-bottom:1px solid var(--line);font-size:22px;letter-spacing:-.02em}@media(max-width:900px){.intro-grid{grid-template-columns:1fr}.plane-card{border-right:0;border-bottom:1px solid var(--line)}}
 [data-title="Workflow"] h2{font-size:54px;margin:16px 0 8px}[data-title="Workflow"] .figure svg{height:62vh}
 [data-title="Title"] h1{font-size:clamp(46px,6vw,82px);margin:28px 0 16px}[data-title="Title"] .plane-card{min-height:150px;padding:18px 22px}[data-title="Title"] .black{padding:20px 24px;margin-top:20px}.meme{padding:10px}.meme svg{width:min(720px,100%);margin:0 auto}.question-list div{padding:12px 0;font-size:19px}
 </style>
@@ -92,15 +95,16 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <main class="deck">
 
 <section class="slide active" data-title="Title">
+<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>01</strong> · Team One</span><span>ISPE International Emerging Leader Hackathon</span></div>
 <h1>ONE.</h1>
 <p class="lede">Operational Network for Execution.<br>One connected pharma site for tablet manufacturing.</p>
 <div class="black"><strong>The challenge</strong><p>How can mobile robots move materials and samples with a clear record of each handover?</p></div>
 <div class="intro-grid" style="margin-top:22px">
-<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3V10z"/><path d="M8 20v-7h8v7"/><path d="M8 16.5h8"/></svg></div><b style="font-size:17px">Warehouse</b><span style="font-size:13px">Pick and stage materials.</span></div>
-<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9l5 3.2V9l5 3.2V9l5 3.2V21"/><path d="M17 6h3v4"/></svg></div><b style="font-size:17px">Manufacturing</b><span style="font-size:13px">Supply the line and send a sample.</span></div>
-<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.6 17a2.3 2.3 0 0 0 2 3.4h8.8a2.3 2.3 0 0 0 2-3.4l-4.9-8.8V3"/><path d="M7.2 14.5h9.6"/></svg></div><b style="font-size:17px">Quality lab</b><span style="font-size:13px">Test the sample and share the result.</span></div>
+<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00649d" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3V10z"/><path d="M8 20v-7h8v7"/><path d="M8 16.5h8"/></svg></div><b style="font-size:17px">Warehouse</b><span style="font-size:13px">Pick and stage materials.</span></div>
+<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00649d" stroke-width="1.5" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9l5 3.2V9l5 3.2V9l5 3.2V21"/><path d="M17 6h3v4"/></svg></div><b style="font-size:17px">Manufacturing</b><span style="font-size:13px">Supply the line and send a sample.</span></div>
+<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00649d" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.6 17a2.3 2.3 0 0 0 2 3.4h8.8a2.3 2.3 0 0 0 2-3.4l-4.9-8.8V3"/><path d="M7.2 14.5h9.6"/></svg></div><b style="font-size:17px">Quality lab</b><span style="font-size:13px">Test the sample and share the result.</span></div>
 </div>
 </div>
 </section>
@@ -152,8 +156,7 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-meta"><span><strong>06</strong> · Scope and requirements</span><span>Brief deliverables 3 to 7, super brief</span></div>
 <h2>What the brief asks for.</h2>
 <table class="simple-table"><thead><tr><th>Deliverable</th><th>Our answer</th></tr></thead><tbody>
-<tr><td>Exception example 1</td><td>Wrong container reaches the airlock. Scan and seal mismatch stops the handover. WMS corrects the material. MES decides batch impact. QA owns the deviation. Shown live in the interactive factory.</td></tr>
-<tr><td>Exception example 2</td><td>Granulation line A fails. The orchestrator stops logistics and escalates. It does not select line B. MES decides whether validated line B fits this product. A trained person handles the physical fault.</td></tr>
+<tr><td>Two exception examples</td><td>Demonstrated live in the interactive factory: an airlock interlock fault and a granulation line fault, each with its exact ownership and resolution path. <a href="anatomy-pipeline.html">Open the factory</a></td></tr>
 <tr><td>Pilot proposal</td><td>Prove one material handover and one sample return at one site: scan, seal, airlock, task, and result events on one batch identity.</td></tr>
 <tr><td>Roadmap</td><td>Repeat the same handover pattern across more equipment and sites. Scale by reuse, not redesign.</td></tr>
 <tr><td>People and change</td><td>One owner per fact. Training uses the responsibility table. The site flow owner communicates changes and runs exception drills before go-live.</td></tr>
@@ -182,14 +185,10 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 </section>
 
 <section class="slide compact-slide" data-title="Open discussion">
+<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>08</strong> · Open discussion</span><span>Thank you</span></div>
 <h2>The boundary is the real design question.</h2>
-<div class="question-list">
-<div>Where exactly should MES end and orchestration begin?</div>
-<div>Should the handover record become a shared industry standard?</div>
-<div>What evidence is enough for review by exception?</div>
-</div>
 <div class="meme"><svg viewBox="0 0 900 270" role="img" aria-label="Robot waiting at an airlock meme"><rect width="900" height="270" fill="#fafafa"/><rect x="500" y="45" width="230" height="170" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><rect x="550" y="75" width="130" height="110" rx="4" fill="#eee" stroke="#111" stroke-width="2"/><circle cx="190" cy="140" r="55" fill="#fff" stroke="#111" stroke-width="3"/><rect x="145" y="130" width="90" height="55" rx="8" fill="#111"/><circle cx="168" cy="154" r="5" fill="#fff"/><circle cx="212" cy="154" r="5" fill="#fff"/><path d="M245 145 L500 145" stroke="#111" stroke-width="3" stroke-dasharray="8 8"/><text x="450" y="35" font-family="monospace" font-size="20" text-anchor="middle">AMR WAITING AT AIRLOCK</text><text x="450" y="245" font-family="monospace" font-size="22" text-anchor="middle">Scan says yes. Door says maybe.</text></svg></div>
 <p class="small" style="margin-top:18px">Thank you. Team One.</p>
 </div>

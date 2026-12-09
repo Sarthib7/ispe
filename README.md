@@ -88,3 +88,7 @@ The newest deck was checked in Brave before packaging:
 | `supporting/` | Explainers, blueprint guide, and planning notes. |
 | `interactive-pipeline/` | Detailed interactive prototype and experiments. |
 | `assets/` | Verification screenshots and challenge context. |
+
+## Interactive factory source
+
+`anatomy-pipeline-src/build.mjs` is the generator for `anatomy-pipeline.html`. Edit it, run `node build.mjs` inside a copy of the anatomy-pipeline folder with `iso-kit.mjs`, then copy the output over `anatomy-pipeline.html`. The full build folder with verification evidence stays in the local ISPE workspace. The generated HTML supports query parameters: `?autoplay=1` starts the process on load, `?bare=1` hides all controls and text (used for the deck background), `?step=N` jumps to a step.
