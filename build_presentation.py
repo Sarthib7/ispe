@@ -158,10 +158,10 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>06</strong> · Pilot and roadmap</span><span>Brief deliverables, super brief</span></div>
 <h2>Pilot proposal and roadmap.</h2>
-<table class="simple-table"><thead><tr><th>Deliverable</th><th>Our answer</th></tr></thead><tbody>
-<tr><td>Pilot proposal</td><td>Prove one material handover and one sample return at one site: scan, seal, airlock, task, and result events on one batch identity.</td></tr>
-<tr><td>Roadmap</td><td>Repeat the same handover pattern across more equipment and sites. Scale by reuse, not redesign.</td></tr>
-</tbody></table>
+<div class="grid two" style="margin-top:26px;gap:26px">
+<div class="band" style="margin-top:0;padding:34px 36px;min-height:270px"><strong style="font-size:26px">Pilot proposal</strong><p style="font-size:20px;margin-top:14px;line-height:1.5">Prove one material handover and one sample return at one site. Scan, seal, airlock, task, and result events on one batch identity.</p></div>
+<div class="band" style="margin-top:0;padding:34px 36px;min-height:270px"><strong style="font-size:26px">Roadmap</strong><p style="font-size:20px;margin-top:14px;line-height:1.5">Repeat the same handover pattern across more equipment and sites. Scale by reuse, not redesign.</p></div>
+</div>
 </div>
 </section>
 
