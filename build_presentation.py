@@ -26,7 +26,7 @@ html='''<!doctype html>
 html,body{margin:0;padding:0;background:#111;color:var(--text);font-family:"proxima-nova","Proxima Nova",Geist,Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button{font:inherit}
 .slide{display:none;min-height:100vh;background:var(--bg);padding:44px 48px 86px;position:relative;overflow:hidden}
-.bg-factory{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.09}
+.bg-factory{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.22}
 .bg-factory iframe{width:1600px;height:1000px;border:0;position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(1.15);pointer-events:none}
 .slide-inner{position:relative;z-index:1}
 .slide.active{display:flex;flex-direction:column}
@@ -127,7 +127,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <section class="slide diagram-slide" data-title="System architecture">
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>03</strong> · System diagram</span><span>Required artifact 1 of 7</span></div>
-<h2>System architecture.</h2>
+<h2>One system diagram.</h2>
 <div class="figure">__ARCH__</div>
 <div class="figure-note"><span>Labeled arrows show the operating flow. Reference: ISA-95 and ISPE Baseline Guide Volume 8.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
 </div>
@@ -146,24 +146,21 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <section class="slide diagram-slide" data-title="End-to-end workflow">
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>05</strong> · End-to-end workflow</span><span>Required artifact 2 of 7</span></div>
-<h2>One batch. One connected flow.</h2>
+<h2>One end-to-end workflow.</h2>
 <div class="figure">__E2E__</div>
 <div class="figure-note"><span>Trigger: a manufacturing order released in ONE starts the chain. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a> · <a href="anatomy-pipeline.html">Interactive factory illustration</a></span></div>
 </div>
 </section>
 
-<section class="slide compact-slide" data-title="Scope and requirements">
+<section class="slide compact-slide" data-title="Pilot and roadmap">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>06</strong> · Scope and requirements</span><span>Brief deliverables 3 to 7, super brief</span></div>
-<h2>What the brief asks for.</h2>
+<div class="slide-meta"><span><strong>06</strong> · Pilot and roadmap</span><span>Brief deliverables, super brief</span></div>
+<h2>Pilot proposal and roadmap.</h2>
 <table class="simple-table"><thead><tr><th>Deliverable</th><th>Our answer</th></tr></thead><tbody>
-<tr><td>Two exception examples</td><td>Demonstrated live in the interactive factory: an airlock interlock fault and a granulation line fault, each with its exact ownership and resolution path. <a href="anatomy-pipeline.html">Open the factory</a></td></tr>
 <tr><td>Pilot proposal</td><td>Prove one material handover and one sample return at one site: scan, seal, airlock, task, and result events on one batch identity.</td></tr>
 <tr><td>Roadmap</td><td>Repeat the same handover pattern across more equipment and sites. Scale by reuse, not redesign.</td></tr>
-<tr><td>People and change</td><td>One owner per fact. Training uses the responsibility table. The site flow owner communicates changes and runs exception drills before go-live.</td></tr>
 <tr><td>Supplier and industry recommendations</td><td>A shared handover schema is the missing standard. ISA-95, OPC UA, SiLA 2, and VDA 5050 cover their own layers. None defines scan, seal, airlock, task, and result events across the three planes.</td></tr>
 </tbody></table>
-<p class="ref-note">Scope: technology alone is not enough. This proposal covers workflow, governance, ownership, and adoption, as the brief requires.</p>
 </div>
 </section>
 
@@ -203,9 +200,9 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>09</strong> · Open discussion</span><span>Thank you</span></div>
-<h2>The boundary is the real design question.</h2>
+<h2>Thank you.</h2>
 <div class="meme"><svg viewBox="0 0 900 270" role="img" aria-label="Robot waiting at an airlock meme"><rect width="900" height="270" fill="#fafafa"/><rect x="500" y="45" width="230" height="170" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><rect x="550" y="75" width="130" height="110" rx="4" fill="#eee" stroke="#111" stroke-width="2"/><circle cx="190" cy="140" r="55" fill="#fff" stroke="#111" stroke-width="3"/><rect x="145" y="130" width="90" height="55" rx="8" fill="#111"/><circle cx="168" cy="154" r="5" fill="#fff"/><circle cx="212" cy="154" r="5" fill="#fff"/><path d="M245 145 L500 145" stroke="#111" stroke-width="3" stroke-dasharray="8 8"/><text x="450" y="35" font-family="monospace" font-size="20" text-anchor="middle">AMR WAITING AT AIRLOCK</text><text x="450" y="245" font-family="monospace" font-size="22" text-anchor="middle">Scan says yes. Door says maybe.</text></svg></div>
-<p class="small" style="margin-top:18px">Thank you. Team One.</p>
+<p class="lede" style="margin-top:22px;font-size:clamp(20px,2.2vw,26px)">Questions and discussion. Team One.</p>
 </div>
 </section>
 
