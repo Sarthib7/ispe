@@ -111,6 +111,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </section>
 
 <section class="slide" data-title="What is ONE">
+<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>02</strong> · What is ONE</span><span>Problem and answer</span></div>
 <h2>Each plane works. The handovers fail.</h2>
@@ -153,6 +154,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </section>
 
 <section class="slide compact-slide" data-title="Pilot and roadmap">
+<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>06</strong> · Pilot and roadmap</span><span>Brief deliverables, super brief</span></div>
 <h2>Pilot proposal and roadmap.</h2>
@@ -164,6 +166,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </section>
 
 <section class="slide compact-slide" data-title="Clear responsibilities">
+<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>07</strong> · Clear responsibilities</span><span>Success criterion, named exactly</span></div>
 <h2>Clear responsibilities.</h2>
@@ -182,6 +185,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </section>
 
 <section class="slide compact-slide centered" data-title="People and change">
+<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>08</strong> · People and change</span><span>Brief deliverable: people and change</span></div>
 <h2>People and change.</h2>
@@ -196,6 +200,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </section>
 
 <section class="slide compact-slide centered" data-title="Recommendations">
+<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
 <div class="slide-meta"><span><strong>09</strong> · Recommendations</span><span>Supplier and industry recommendations</span></div>
 <h2>Build the missing standard.</h2>
