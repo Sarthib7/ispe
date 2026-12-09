@@ -10,6 +10,48 @@ arch=(root/f'{diag}/system-editorial.svg').read_text(errors='ignore')
 e2e=(root/f'{diag}/e2e-editorial.svg').read_text(errors='ignore')
 focus_file=root/f'{diag}/system-focus-editorial.svg'
 focus=focus_file.read_text(errors='ignore') if focus_file.exists() else arch
+simple_arch='''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 680" role="img" aria-label="Simple architecture: MES, ONE, and execution components">
+<defs><marker id="simple-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#4f5d75" stroke-width="1.4"/></marker></defs>
+<rect width="1600" height="680" fill="#f5f5f5"/>
+<text x="48" y="42" font-family="'Geist Mono',ui-monospace,monospace" font-size="8" fill="#6b7280" font-weight="500" letter-spacing="0.18em">SIMPLE ARCHITECTURE</text>
+<text x="48" y="68" font-family="Geist,system-ui,sans-serif" font-size="13" fill="#4f5d75">MES keeps batch authority. ONE orchestrates execution tasks.</text>
+
+<rect x="650" y="96" width="300" height="72" rx="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="800" y="140" font-family="Geist,system-ui,sans-serif" font-size="17" fill="#1a1a1a" font-weight="600" text-anchor="middle">MES</text>
+
+<rect x="248" y="238" width="1104" height="82" rx="8" fill="rgba(0,100,157,0.08)" stroke="#00649d" stroke-width="1.6"/>
+<text x="800" y="289" font-family="Geist,system-ui,sans-serif" font-size="20" fill="#00649d" font-weight="650" text-anchor="middle">ONE</text>
+
+<line x1="800" y1="168" x2="800" y2="238" stroke="#4f5d75" stroke-width="1.6" marker-end="url(#simple-arrow)"/>
+<line x1="800" y1="320" x2="800" y2="398" stroke="#4f5d75" stroke-width="1.6"/>
+<line x1="155" y1="398" x2="1445" y2="398" stroke="#4f5d75" stroke-width="1.4"/>
+
+<line x1="155" y1="398" x2="155" y2="492" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+<line x1="413" y1="398" x2="413" y2="492" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+<line x1="671" y1="398" x2="671" y2="492" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+<line x1="929" y1="398" x2="929" y2="492" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+<line x1="1187" y1="398" x2="1187" y2="492" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+<line x1="1445" y1="398" x2="1445" y2="492" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+
+<rect x="48" y="492" width="214" height="76" rx="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="155" y="539" font-family="Geist,system-ui,sans-serif" font-size="14" fill="#1a1a1a" font-weight="600" text-anchor="middle">WMS</text>
+<rect x="306" y="492" width="214" height="76" rx="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="413" y="539" font-family="Geist,system-ui,sans-serif" font-size="14" fill="#1a1a1a" font-weight="600" text-anchor="middle">Fleet manager</text>
+<rect x="564" y="492" width="214" height="76" rx="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="671" y="539" font-family="Geist,system-ui,sans-serif" font-size="14" fill="#1a1a1a" font-weight="600" text-anchor="middle">Material airlock</text>
+<rect x="822" y="492" width="214" height="76" rx="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="929" y="539" font-family="Geist,system-ui,sans-serif" font-size="14" fill="#1a1a1a" font-weight="600" text-anchor="middle">Batch equipment</text>
+<rect x="1080" y="492" width="214" height="76" rx="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="1187" y="539" font-family="Geist,system-ui,sans-serif" font-size="14" fill="#1a1a1a" font-weight="600" text-anchor="middle">Sample airlock</text>
+<rect x="1338" y="492" width="214" height="76" rx="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="1445" y="539" font-family="Geist,system-ui,sans-serif" font-size="14" fill="#1a1a1a" font-weight="600" text-anchor="middle">LIMS</text>
+
+<line x1="262" y1="530" x2="306" y2="530" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+<line x1="520" y1="530" x2="564" y2="530" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+<line x1="778" y1="530" x2="822" y2="530" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+<line x1="1036" y1="530" x2="1080" y2="530" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+<line x1="1294" y1="530" x2="1338" y2="530" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#simple-arrow)"/>
+</svg>'''
 html='''<!doctype html>
 <html lang="en">
 <head>
@@ -106,6 +148,26 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 .keyaspects div{padding:16px 20px;font-size:15px;font-weight:600;border-right:1px solid var(--line)}
 .keyaspects div:last-child{border-right:0}
 @media(max-width:900px){.photo-grid{grid-template-columns:1fr 1fr}.chain-rail{grid-template-columns:repeat(4,1fr)}}
+.photo-plane{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.photo-plane figure{margin:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.photo-plane img{display:block;width:100%;height:132px;object-fit:cover;filter:saturate(.9) contrast(1.02)}
+.photo-plane figcaption{padding:12px 16px 14px;display:grid;gap:4px}
+.photo-plane .kicker{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);font-weight:700}
+.photo-plane b{font-size:16.5px;letter-spacing:-.01em}
+.photo-plane span.says{font-size:12.5px;color:#333;line-height:1.35}
+.image-slide{padding:0 0 48px;background:#fff}
+.image-slide .slide-inner{max-width:none;margin:0;width:100%;height:calc(100vh - 48px);display:grid;place-items:center}
+.image-slide img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.simple-figure svg{width:100% !important;height:auto !important;min-width:0 !important;margin:0}
+.develop-layout{display:grid;grid-template-columns:1.45fr .85fr;gap:24px;margin-top:28px;align-items:stretch}
+.develop-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.develop-item{border-top:1px solid var(--line);padding-top:14px}
+.develop-item b{display:block;font-size:17px;color:var(--primary);margin-bottom:5px;letter-spacing:-.01em}
+.develop-item span{display:block;font-size:15px;color:#333;line-height:1.4}
+.ask-card{display:flex;flex-direction:column;justify-content:center}
+.ask-line{border-top:1px solid rgba(255,255,255,.3);padding:13px 0;font-size:19px;line-height:1.35;color:#fff}
+@media(max-width:900px){.photo-plane{grid-template-columns:1fr}.photo-plane img{height:150px}.develop-layout,.develop-grid{grid-template-columns:1fr}.image-slide .slide-inner{height:calc(100vh - 48px)}}
+@media print{.image-slide{padding:0}.image-slide .slide-inner{height:auto}.image-slide img{width:100%;height:auto}}
 </style>
 </head>
 <body>
@@ -117,12 +179,13 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <div class="slide-meta"><span><strong>01</strong> · Team One</span><span>ISPE International Emerging Leader Hackathon</span></div>
 <h1>ONE.</h1>
 <p class="lede">Operational Network for Execution.<br>One connected pharma site for tablet manufacturing.</p>
-<div class="black"><strong>The challenge</strong><p>How can mobile robots move materials and samples with a clear record of each handover?</p></div>
-<div class="intro-grid" style="margin-top:22px">
-<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00649d" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3V10z"/><path d="M8 20v-7h8v7"/><path d="M8 16.5h8"/></svg></div><b style="font-size:17px">Warehouse</b><span style="font-size:13px">Pick and stage materials.</span></div>
-<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00649d" stroke-width="1.5" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9l5 3.2V9l5 3.2V9l5 3.2V21"/><path d="M17 6h3v4"/></svg></div><b style="font-size:17px">Manufacturing</b><span style="font-size:13px">Supply the line and send a sample.</span></div>
-<div class="plane-card" style="min-height:150px;padding:20px 22px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00649d" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.6 17a2.3 2.3 0 0 0 2 3.4h8.8a2.3 2.3 0 0 0 2-3.4l-4.9-8.8V3"/><path d="M7.2 14.5h9.6"/></svg></div><b style="font-size:17px">Quality lab</b><span style="font-size:13px">Test the sample and share the result.</span></div>
+
+<div class="photo-plane">
+<figure><img src="photos/asrs.jpg" alt="Automated storage and retrieval shuttle carrying a pallet in a rack aisle"><figcaption><span class="kicker">01 · Warehouse</span><b>Stock and staging</b><span class="says">Pick and stage materials. The WMS owns stock.</span></figcaption></figure>
+<figure><img src="photos/press-tuebingen.jpg" alt="Tablets leaving the turret of a rotary tablet press"><figcaption><span class="kicker">02 · Manufacturing</span><b>Compression</b><span class="says">Supply the line and send a sample. The MES owns the batch.</span></figcaption></figure>
+<figure><img src="photos/hplc.jpg" alt="Sample vials in an HPLC autosampler"><figcaption><span class="kicker">03 · Quality lab</span><b>Test and release</b><span class="says">Test the sample and share the result. The LIMS owns the result.</span></figcaption></figure>
 </div>
+<p class="ref-note">Photos: QmcBeQ3G7DZCmY84uPgT (CC BY 4.0) · Robin Müller (CC BY-SA 3.0) · Martin Schaier (CC BY 4.0) · Wikimedia Commons</p>
 </div>
 </section>
 
@@ -141,10 +204,16 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </div>
 </section>
 
+<section class="slide image-slide" data-title="Case study">
+<div class="slide-inner">
+<img src="photos/case-study-osd.jpg" alt="Case study slide: GMP manufacturing of an oral solid dosage form, showing the process from dispensing through packaging">
+</div>
+</section>
+
 <section class="slide compact-slide centered" data-title="Real equipment">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>03</strong> · Real equipment</span><span>Reference photos, not our pilot site</span></div>
+<div class="slide-meta"><span><strong>04</strong> · Real equipment</span><span>Reference photos, not our pilot site</span></div>
 <h2>The machines work. The record between them does not.</h2>
 <div class="photo-grid">
 <figure class="photo-card"><img src="photos/agv.jpg" alt="Automated guided vehicles carrying a trolley in a warehouse"><figcaption><span class="kicker">Warehouse</span><b>AGV fleet</b><span class="says">A numbered vehicle moves a sealed tote to the airlock.</span><span class="sor">Task state: fleet manager</span></figcaption></figure>
@@ -153,26 +222,16 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <figure class="photo-card"><img src="photos/hplc.jpg" alt="Sample vials in an HPLC autosampler"><figcaption><span class="kicker">Quality</span><b>Sample test</b><span class="says">The sealed sample is tested and the result is reviewed.</span><span class="sor">Result: LIMS</span></figcaption></figure>
 </div>
 <div class="black" style="padding:22px 26px;margin-top:22px"><strong style="font-size:21px">Four systems. Four proofs. No shared handover.</strong><p style="font-size:16px;margin-top:8px">Each asset proves its own step. The gap is the transfer between them: who held the tote, when the door opened, and which sample it became.</p></div>
-<p class="ref-note">Photos: Wikimedia Commons, CC licensed. Reference equipment, not our pilot site.</p>
+<p class="ref-note">Photos: Wikimedia Commons · ek robotics GmbH (CC BY-SA 4.0) · Eliran t (CC BY-SA 4.0) · Robin Müller (CC BY-SA 3.0) · Martin Schaier (CC BY 4.0) · reference equipment, not our pilot site.</p>
 </div>
 </section>
 
-<section class="slide diagram-slide" data-title="System architecture">
+<section class="slide diagram-slide" data-title="Simple architecture">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>04</strong> · System diagram</span><span>Required artifact 1 of 7</span></div>
-<h2>One system diagram.</h2>
-<div class="figure">__ARCH__</div>
-<div class="figure-note"><span>Labeled arrows show the operating flow. Reference: ISA-95 and ISPE Baseline Guide Volume 8.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
-</div>
-</section>
-
-<section class="slide diagram-slide" data-title="Manufacturing zoom">
-<div class="slide-inner">
-<div class="slide-inner">
-<div class="slide-meta"><span><strong>05</strong> · Manufacturing zoom</span><span>Our assigned scope</span></div>
-<h2>Inside the manufacturing plane.</h2>
-<div class="figure">__FOCUS__</div>
-<div class="figure-note"><span>MES decides. Orchestrated execution runs the work. Warehouse and QC connect at the edges.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
+<div class="slide-meta"><span><strong>05</strong> · Simple architecture</span><span>Main architecture diagram</span></div>
+<h2>Simple architecture.</h2>
+<div class="figure simple-figure">__SIMPLE_ARCH__</div>
+<div class="figure-note"><span>MES keeps batch authority. ONE orchestrates execution tasks around it.</span><span>Backup slide 12 shows the detailed view.</span></div>
 </div>
 </section>
 
@@ -185,22 +244,11 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </div>
 </section>
 
-<section class="slide compact-slide" data-title="Pilot and roadmap">
-<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
-<div class="slide-inner">
-<div class="slide-meta"><span><strong>07</strong> · Pilot and roadmap</span><span>Brief deliverables, super brief</span></div>
-<h2>Pilot proposal and roadmap.</h2>
-<div class="grid two" style="margin-top:26px;gap:26px">
-<div class="band" style="margin-top:0;padding:34px 36px;min-height:270px"><strong style="font-size:26px">Pilot proposal</strong><p style="font-size:20px;margin-top:14px;line-height:1.5">Prove one material handover and one sample return at one site. Scan, seal, airlock, task, and result events on one batch identity.</p></div>
-<div class="band" style="margin-top:0;padding:34px 36px;min-height:270px"><strong style="font-size:26px">Roadmap</strong><p style="font-size:20px;margin-top:14px;line-height:1.5">Repeat the same handover pattern across more equipment and sites. Scale by reuse, not redesign.</p></div>
-</div>
-</div>
-</section>
 
 <section class="slide compact-slide" data-title="Clear responsibilities">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>08</strong> · Clear responsibilities</span><span>Success criterion, named exactly</span></div>
+<div class="slide-meta"><span><strong>07</strong> · Clear responsibilities</span><span>Success criterion, named exactly</span></div>
 <h2>Clear responsibilities.</h2>
 <table class="simple-table"><thead><tr><th>Fact</th><th>System of record</th><th>Accountable role</th></tr></thead><tbody>
 <tr><td>Production order, recipe, route</td><td>PAS-X MES</td><td>Production</td></tr>
@@ -216,23 +264,10 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </div>
 </section>
 
-<section class="slide compact-slide centered" data-title="Case study">
-<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
-<div class="slide-inner">
-<div class="slide-meta"><span><strong>09</strong> · Case study</span><span>GMP manufacturing, oral solid dose</span></div>
-<h2>Case study: a GMP tablet.</h2>
-<div class="band" style="margin-top:18px;padding:20px 24px"><strong style="font-size:18px">Our example: small-molecule drug product manufacturing</strong><p style="font-size:15.5px;margin-top:8px">A tablet, the oral solid dosage form. Non-sterile, but not unregulated. Manufactured under GMP requirements for product quality, patient safety, and regulatory compliance.</p></div>
-<p class="small" style="margin-top:20px;font-weight:600;color:var(--primary)">Overview of the manufacturing process</p>
-<div class="chain-rail"><div class="chain-cell">Dispensing</div><div class="chain-cell">Granulation</div><div class="chain-cell">Drying</div><div class="chain-cell">Milling</div><div class="chain-cell">Blending</div><div class="chain-cell">Compression</div><div class="chain-cell">Coating</div><div class="chain-cell">Packaging</div></div>
-<div class="keyaspects"><div>Small molecule</div><div>Oral solid dosage form, tablet</div><div>GMP-regulated manufacturing</div></div>
-<p class="ref-note">ONE covers the handovers into and out of this process: material in, sample out, evidence returned.</p>
-</div>
-</section>
-
 <section class="slide compact-slide centered" data-title="People and change">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>10</strong> · People and change</span><span>Brief deliverable: people and change</span></div>
+<div class="slide-meta"><span><strong>08</strong> · People and change</span><span>Brief deliverable: people and change</span></div>
 <h2>People and change.</h2>
 <p class="lede" style="font-size:clamp(21px,2.2vw,27px)">A people and change plan covering ownership, training, communication and acceptance.</p>
 <h3 style="margin-top:34px;font-size:24px">Good communication</h3>
@@ -247,32 +282,37 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <section class="slide compact-slide centered" data-title="Recommendations">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>11</strong> · Recommendations</span><span>Supplier and industry recommendations</span></div>
+<div class="slide-meta"><span><strong>08</strong> · Recommendations</span><span>Supplier and industry recommendations</span></div>
 <h2>Build the missing standard.</h2>
-<div class="grid three" style="margin-top:26px;gap:24px">
-<div class="band" style="margin-top:0;padding:30px 32px;min-height:300px"><strong style="font-size:24px">Suppliers</strong><p style="font-size:16px;margin-top:10px;color:var(--secondary)">MES, WMS, fleet, LIMS</p><p style="font-size:18px;margin-top:12px;line-height:1.5">Open events: publish handover events through open interfaces. One identity: batch ID on every event. Clear authority: decisions stay in your system.</p></div>
-<div class="band" style="margin-top:0;padding:30px 32px;min-height:300px"><strong style="font-size:24px">Industry groups</strong><p style="font-size:16px;margin-top:10px;color:var(--secondary)">ISPE, APQ, OPC, SiLA, VDA</p><p style="font-size:18px;margin-top:12px;line-height:1.5">One working group: suppliers and pharma users together. Pilot first: test the schema across sites. Common terms: handover, custody, evidence.</p></div>
-<div class="band" style="margin-top:0;padding:30px 32px;min-height:300px"><strong style="font-size:24px">Still to be developed</strong><p style="font-size:16px;margin-top:10px;color:var(--secondary)">Not covered today</p><p style="font-size:18px;margin-top:12px;line-height:1.5">Handover event schema: scan, seal, airlock, task, result. Mapping guide: reuse ISA-95, OPC UA, SiLA 2, VDA 5050. Validation guidance for an append-only record. Evidence guidance for review by exception.</p></div>
-</div>
-<div class="black" style="padding:30px 34px;margin-top:26px"><strong style="font-size:26px">The ask</strong><p style="font-size:20px;margin-top:10px">Publish one open handover schema. Prove it in one pilot.</p></div>
+<div class="band" style="margin-top:24px;padding:30px 34px"><strong style="font-size:24px">Still to be developed</strong><p style="font-size:15px;margin-top:6px;color:var(--secondary)">Not covered today</p><ul style="margin:20px 0 0;padding-left:22px;font-size:18px;line-height:1.55;color:#242424"><li style="margin-bottom:10px"><strong>Event schema.</strong> Define scan, seal, airlock, task, and result events.</li><li style="margin-bottom:10px"><strong>Mapping guide.</strong> Reuse ISA-95, OPC UA, SiLA 2, and VDA 5050.</li><li style="margin-bottom:10px"><strong>Validation guidance.</strong> Cover the append-only record.</li><li><strong>Evidence guidance.</strong> Support review by exception.</li></ul></div>
+<div class="black" style="padding:28px 32px;margin-top:24px"><strong style="font-size:24px">The ask</strong><p style="font-size:20px;margin-top:8px">Publish one open handover schema. Prove it in one pilot.</p></div>
 <p class="ref-note">Reference: ISA-95, OPC UA, SiLA 2, VDA 5050, and ISPE Baseline Guide Volume 8.</p>
 </div>
 </section>
 
-<section class="slide compact-slide centered" data-title="Open discussion">
+<section class="slide compact-slide centered" data-title="Thank you / open discussion">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>12</strong> · Open discussion</span><span>Thank you</span></div>
+<div class="slide-meta"><span><strong>10</strong> · Open discussion</span><span>Thank you</span></div>
 <h2>Thank you.</h2>
 
 <p class="lede" style="margin-top:22px;font-size:clamp(20px,2.2vw,26px)">Questions and discussion. Team One.</p>
 </div>
 </section>
 
-<section class="slide compact-slide" data-title="Annex QC release">
+<section class="slide diagram-slide" data-title="Backup: detailed architecture">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>13</strong> · Annex</span><span>Reference backup, QC release testing</span></div>
-<h2 style="font-size:clamp(30px,3.4vw,44px)">Annex: QC release testing.</h2>
+<div class="slide-meta"><span><strong>11</strong> · Backup</span><span>Detailed system architecture</span></div>
+<h2>Backup: detailed system architecture.</h2>
+<div class="figure">__ARCH__</div>
+<div class="figure-note"><span>Detailed authority and orchestration view. Use for questions.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
+</div>
+</section>
+
+<section class="slide compact-slide" data-title="Backup: QC release testing">
+<div class="slide-inner">
+<div class="slide-meta"><span><strong>12</strong> · Backup</span><span>QC release testing</span></div>
+<h2 style="font-size:clamp(30px,3.4vw,44px)">Backup: QC release testing.</h2>
 <p class="small" style="margin-bottom:4px">Specification per ICH Q6A, methods per Ph. Eur. The tests QC must run, and the standards behind them.</p>
 <div class="grid two" style="margin-top:14px;gap:22px">
 <div>
@@ -315,7 +355,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <nav class="footer-nav" aria-label="Slide controls">
 <button id="prev" type="button">← Prev</button>
 <div class="progress"><div class="bar" id="bar"></div></div>
-<div class="slidecount" id="count">1 / 10</div>
+<div class="slidecount" id="count">1 / 13</div>
 <button id="next" type="button">Next →</button>
 <button id="menu" type="button">Slides</button>
 </nav>
@@ -333,7 +373,7 @@ const h=parseInt((location.hash||'').replace(/^#s?/,''),10);if(h)show(h-1);else 
 </body>
 </html>
 '''
-html=html.replace('__ARCH__',arch).replace('__FOCUS__',focus).replace('__E2E__',e2e).replace('__DIAG__',diag)
+html=html.replace('__ARCH__',arch).replace('__SIMPLE_ARCH__',simple_arch).replace('__E2E__',e2e).replace('__DIAG__',diag)
 if diag=='diagrams/current':
     for name in ('index.html','NEWEST-tablet-presentation.html'):
         out=root/name
