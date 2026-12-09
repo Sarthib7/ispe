@@ -159,7 +159,6 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <table class="simple-table"><thead><tr><th>Deliverable</th><th>Our answer</th></tr></thead><tbody>
 <tr><td>Pilot proposal</td><td>Prove one material handover and one sample return at one site: scan, seal, airlock, task, and result events on one batch identity.</td></tr>
 <tr><td>Roadmap</td><td>Repeat the same handover pattern across more equipment and sites. Scale by reuse, not redesign.</td></tr>
-<tr><td>Supplier and industry recommendations</td><td>A shared handover schema is the missing standard. ISA-95, OPC UA, SiLA 2, and VDA 5050 cover their own layers. None defines scan, seal, airlock, task, and result events across the three planes.</td></tr>
 </tbody></table>
 </div>
 </section>
@@ -196,10 +195,24 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </div>
 </section>
 
+<section class="slide compact-slide centered" data-title="Recommendations">
+<div class="slide-inner">
+<div class="slide-meta"><span><strong>09</strong> · Recommendations</span><span>Supplier and industry recommendations</span></div>
+<h2>Build the missing standard.</h2>
+<div class="grid three" style="margin-top:24px;gap:20px">
+<div class="band" style="margin-top:0;padding:22px 24px"><strong style="font-size:19px">Suppliers</strong><p style="font-size:15px;margin-top:8px;color:var(--secondary)">MES, WMS, fleet, LIMS</p><p style="font-size:15.5px;margin-top:8px">Open events: publish handover events through open interfaces. One identity: batch ID on every event. Clear authority: decisions stay in your system.</p></div>
+<div class="band" style="margin-top:0;padding:22px 24px"><strong style="font-size:19px">Industry groups</strong><p style="font-size:15px;margin-top:8px;color:var(--secondary)">ISPE, APQ, OPC, SiLA, VDA</p><p style="font-size:15.5px;margin-top:8px">One working group: suppliers and pharma users together. Pilot first: test the schema across sites. Common terms: handover, custody, evidence.</p></div>
+<div class="band" style="margin-top:0;padding:22px 24px"><strong style="font-size:19px">Still to be developed</strong><p style="font-size:15px;margin-top:8px;color:var(--secondary)">Not covered today</p><p style="font-size:15.5px;margin-top:8px">Handover event schema: scan, seal, airlock, task, result. Mapping guide: reuse ISA-95, OPC UA, SiLA 2, VDA 5050. Validation guidance for an append-only record. Evidence guidance for review by exception.</p></div>
+</div>
+<div class="black" style="padding:26px 30px;margin-top:26px"><strong style="font-size:24px">The ask</strong><p style="font-size:17px;margin-top:8px">Publish one open handover schema. Prove it in one pilot.</p></div>
+<p class="ref-note">Reference: ISA-95, OPC UA, SiLA 2, VDA 5050, and ISPE Baseline Guide Volume 8.</p>
+</div>
+</section>
+
 <section class="slide compact-slide centered" data-title="Open discussion">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>09</strong> · Open discussion</span><span>Thank you</span></div>
+<div class="slide-meta"><span><strong>10</strong> · Open discussion</span><span>Thank you</span></div>
 <h2>Thank you.</h2>
 <div class="meme"><svg viewBox="0 0 900 270" role="img" aria-label="Robot waiting at an airlock meme"><rect width="900" height="270" fill="#fafafa"/><rect x="500" y="45" width="230" height="170" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><rect x="550" y="75" width="130" height="110" rx="4" fill="#eee" stroke="#111" stroke-width="2"/><circle cx="190" cy="140" r="55" fill="#fff" stroke="#111" stroke-width="3"/><rect x="145" y="130" width="90" height="55" rx="8" fill="#111"/><circle cx="168" cy="154" r="5" fill="#fff"/><circle cx="212" cy="154" r="5" fill="#fff"/><path d="M245 145 L500 145" stroke="#111" stroke-width="3" stroke-dasharray="8 8"/><text x="450" y="35" font-family="monospace" font-size="20" text-anchor="middle">AMR WAITING AT AIRLOCK</text><text x="450" y="245" font-family="monospace" font-size="22" text-anchor="middle">Scan says yes. Door says maybe.</text></svg></div>
 <p class="lede" style="margin-top:22px;font-size:clamp(20px,2.2vw,26px)">Questions and discussion. Team One.</p>
