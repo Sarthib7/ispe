@@ -90,6 +90,22 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 .slide.active.centered{justify-content:center}
 [data-title="Workflow"] h2{font-size:54px;margin:16px 0 8px}[data-title="Workflow"] .figure svg{height:62vh}
 [data-title="Title"] h1{font-size:clamp(46px,6vw,82px);margin:28px 0 16px}[data-title="Title"] .plane-card{min-height:150px;padding:18px 22px}[data-title="Title"] .black{padding:20px 24px;margin-top:20px}.meme{padding:10px}.meme svg{width:min(720px,100%);margin:0 auto}.question-list div{padding:12px 0;font-size:19px}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.photo-card{margin:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.photo-card img{width:100%;height:170px;object-fit:cover;display:block}
+.photo-card figcaption{padding:14px 16px;display:grid;gap:5px}
+.photo-card .kicker{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);font-weight:700}
+.photo-card b{font-size:17px}
+.photo-card .says{font-size:13.5px;color:#333;line-height:1.35}
+.photo-card .sor{font-size:12px;color:var(--secondary)}
+.chain-rail{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid var(--line);border-radius:4px;margin-top:18px;background:#fff}
+.chain-cell{position:relative;padding:16px 10px;border-right:1px solid var(--line);font-size:13.5px;font-weight:600;text-align:center;color:var(--primary)}
+.chain-cell:last-child{border-right:0}
+.chain-cell:not(:last-child)::after{content:"→";position:absolute;right:-7px;top:14px;z-index:2;font-size:13px;color:var(--cyan);background:#fff;padding:0 1px}
+.keyaspects{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:4px;margin-top:22px;background:var(--surface-blue)}
+.keyaspects div{padding:16px 20px;font-size:15px;font-weight:600;border-right:1px solid var(--line)}
+.keyaspects div:last-child{border-right:0}
+@media(max-width:900px){.photo-grid{grid-template-columns:1fr 1fr}.chain-rail{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -125,9 +141,25 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </div>
 </section>
 
+<section class="slide compact-slide centered" data-title="Real equipment">
+<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
+<div class="slide-inner">
+<div class="slide-meta"><span><strong>03</strong> · Real equipment</span><span>Reference photos, not our pilot site</span></div>
+<h2>The machines work. The record between them does not.</h2>
+<div class="photo-grid">
+<figure class="photo-card"><img src="photos/agv.jpg" alt="Automated guided vehicles carrying a trolley in a warehouse"><figcaption><span class="kicker">Warehouse</span><b>AGV fleet</b><span class="says">A numbered vehicle moves a sealed tote to the airlock.</span><span class="sor">Task state: fleet manager</span></figcaption></figure>
+<figure class="photo-card"><img src="photos/airlock-crop.jpg" alt="Closed airlock door with interlock indicator light"><figcaption><span class="kicker">Transfer</span><b>Material airlock</b><span class="says">Door, interlock, and cycle count are logged by the room.</span><span class="sor">Door state: facility control</span></figcaption></figure>
+<figure class="photo-card"><img src="photos/press-tuebingen.jpg" alt="Rotary tablet press turret ejecting tablets"><figcaption><span class="kicker">Manufacturing</span><b>Rotary press</b><span class="says">Force, weight, and speed become batch evidence.</span><span class="sor">Batch record: MES</span></figcaption></figure>
+<figure class="photo-card"><img src="photos/hplc.jpg" alt="Sample vials in an HPLC autosampler"><figcaption><span class="kicker">Quality</span><b>Sample test</b><span class="says">The sealed sample is tested and the result is reviewed.</span><span class="sor">Result: LIMS</span></figcaption></figure>
+</div>
+<div class="black" style="padding:22px 26px;margin-top:22px"><strong style="font-size:21px">Four systems. Four proofs. No shared handover.</strong><p style="font-size:16px;margin-top:8px">Each asset proves its own step. The gap is the transfer between them: who held the tote, when the door opened, and which sample it became.</p></div>
+<p class="ref-note">Photos: Wikimedia Commons, CC licensed. Reference equipment, not our pilot site.</p>
+</div>
+</section>
+
 <section class="slide diagram-slide" data-title="System architecture">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>03</strong> · System diagram</span><span>Required artifact 1 of 7</span></div>
+<div class="slide-meta"><span><strong>04</strong> · System diagram</span><span>Required artifact 1 of 7</span></div>
 <h2>One system diagram.</h2>
 <div class="figure">__ARCH__</div>
 <div class="figure-note"><span>Labeled arrows show the operating flow. Reference: ISA-95 and ISPE Baseline Guide Volume 8.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
@@ -137,7 +169,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <section class="slide diagram-slide" data-title="Manufacturing zoom">
 <div class="slide-inner">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>04</strong> · Manufacturing zoom</span><span>Our assigned scope</span></div>
+<div class="slide-meta"><span><strong>05</strong> · Manufacturing zoom</span><span>Our assigned scope</span></div>
 <h2>Inside the manufacturing plane.</h2>
 <div class="figure">__FOCUS__</div>
 <div class="figure-note"><span>MES decides. Orchestrated execution runs the work. Warehouse and QC connect at the edges.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
@@ -146,7 +178,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 
 <section class="slide diagram-slide" data-title="End-to-end workflow">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>05</strong> · End-to-end workflow</span><span>Required artifact 2 of 7</span></div>
+<div class="slide-meta"><span><strong>06</strong> · End-to-end workflow</span><span>Required artifact 2 of 7</span></div>
 <h2>One end-to-end workflow.</h2>
 <div class="figure">__E2E__</div>
 <div class="figure-note"><span>Trigger: a manufacturing order released in ONE starts the chain. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a> · <a href="anatomy-pipeline.html">Interactive factory illustration</a></span></div>
@@ -156,7 +188,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <section class="slide compact-slide" data-title="Pilot and roadmap">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>06</strong> · Pilot and roadmap</span><span>Brief deliverables, super brief</span></div>
+<div class="slide-meta"><span><strong>07</strong> · Pilot and roadmap</span><span>Brief deliverables, super brief</span></div>
 <h2>Pilot proposal and roadmap.</h2>
 <div class="grid two" style="margin-top:26px;gap:26px">
 <div class="band" style="margin-top:0;padding:34px 36px;min-height:270px"><strong style="font-size:26px">Pilot proposal</strong><p style="font-size:20px;margin-top:14px;line-height:1.5">Prove one material handover and one sample return at one site. Scan, seal, airlock, task, and result events on one batch identity.</p></div>
@@ -168,7 +200,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <section class="slide compact-slide" data-title="Clear responsibilities">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>07</strong> · Clear responsibilities</span><span>Success criterion, named exactly</span></div>
+<div class="slide-meta"><span><strong>08</strong> · Clear responsibilities</span><span>Success criterion, named exactly</span></div>
 <h2>Clear responsibilities.</h2>
 <table class="simple-table"><thead><tr><th>Fact</th><th>System of record</th><th>Accountable role</th></tr></thead><tbody>
 <tr><td>Production order, recipe, route</td><td>PAS-X MES</td><td>Production</td></tr>
@@ -184,10 +216,23 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </div>
 </section>
 
+<section class="slide compact-slide centered" data-title="Case study">
+<div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
+<div class="slide-inner">
+<div class="slide-meta"><span><strong>09</strong> · Case study</span><span>GMP manufacturing, oral solid dose</span></div>
+<h2>Case study: a GMP tablet.</h2>
+<div class="band" style="margin-top:18px;padding:20px 24px"><strong style="font-size:18px">Our example: small-molecule drug product manufacturing</strong><p style="font-size:15.5px;margin-top:8px">A tablet, the oral solid dosage form. Non-sterile, but not unregulated. Manufactured under GMP requirements for product quality, patient safety, and regulatory compliance.</p></div>
+<p class="small" style="margin-top:20px;font-weight:600;color:var(--primary)">Overview of the manufacturing process</p>
+<div class="chain-rail"><div class="chain-cell">Dispensing</div><div class="chain-cell">Granulation</div><div class="chain-cell">Drying</div><div class="chain-cell">Milling</div><div class="chain-cell">Blending</div><div class="chain-cell">Compression</div><div class="chain-cell">Coating</div><div class="chain-cell">Packaging</div></div>
+<div class="keyaspects"><div>Small molecule</div><div>Oral solid dosage form, tablet</div><div>GMP-regulated manufacturing</div></div>
+<p class="ref-note">ONE covers the handovers into and out of this process: material in, sample out, evidence returned.</p>
+</div>
+</section>
+
 <section class="slide compact-slide centered" data-title="People and change">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>08</strong> · People and change</span><span>Brief deliverable: people and change</span></div>
+<div class="slide-meta"><span><strong>10</strong> · People and change</span><span>Brief deliverable: people and change</span></div>
 <h2>People and change.</h2>
 <p class="lede" style="font-size:clamp(21px,2.2vw,27px)">A people and change plan covering ownership, training, communication and acceptance.</p>
 <h3 style="margin-top:34px;font-size:24px">Good communication</h3>
@@ -202,7 +247,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <section class="slide compact-slide centered" data-title="Recommendations">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>09</strong> · Recommendations</span><span>Supplier and industry recommendations</span></div>
+<div class="slide-meta"><span><strong>11</strong> · Recommendations</span><span>Supplier and industry recommendations</span></div>
 <h2>Build the missing standard.</h2>
 <div class="grid three" style="margin-top:26px;gap:24px">
 <div class="band" style="margin-top:0;padding:30px 32px;min-height:300px"><strong style="font-size:24px">Suppliers</strong><p style="font-size:16px;margin-top:10px;color:var(--secondary)">MES, WMS, fleet, LIMS</p><p style="font-size:18px;margin-top:12px;line-height:1.5">Open events: publish handover events through open interfaces. One identity: batch ID on every event. Clear authority: decisions stay in your system.</p></div>
@@ -217,10 +262,52 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <section class="slide compact-slide centered" data-title="Open discussion">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>10</strong> · Open discussion</span><span>Thank you</span></div>
+<div class="slide-meta"><span><strong>12</strong> · Open discussion</span><span>Thank you</span></div>
 <h2>Thank you.</h2>
 
 <p class="lede" style="margin-top:22px;font-size:clamp(20px,2.2vw,26px)">Questions and discussion. Team One.</p>
+</div>
+</section>
+
+<section class="slide compact-slide" data-title="Annex QC release">
+<div class="slide-inner">
+<div class="slide-meta"><span><strong>13</strong> · Annex</span><span>Reference backup, QC release testing</span></div>
+<h2 style="font-size:clamp(30px,3.4vw,44px)">Annex: QC release testing.</h2>
+<p class="small" style="margin-bottom:4px">Specification per ICH Q6A, methods per Ph. Eur. The tests QC must run, and the standards behind them.</p>
+<div class="grid two" style="margin-top:14px;gap:22px">
+<div>
+<p class="small" style="font-weight:700;color:var(--primary);margin-bottom:6px">Required for release of an immediate-release tablet</p>
+<table class="simple-table" style="margin-top:0;font-size:12.5px"><thead><tr><th>Test</th><th>Ph. Eur.</th><th>Why it stays in the laboratory</th></tr></thead><tbody>
+<tr><td>Description</td><td>visual</td><td>Appearance of the finished tablet</td></tr>
+<tr><td>Identification</td><td>2.2.29 or 2.2.24</td><td>Confirms the active in the unit</td></tr>
+<tr><td>Assay</td><td>2.2.29</td><td>Content against the label claim</td></tr>
+<tr><td>Related substances</td><td>2.2.29, ICH Q3B</td><td>Degradation products at trace level</td></tr>
+<tr><td>Uniformity of dosage units</td><td>2.9.40</td><td>Content uniformity below 25 mg or 25 %</td></tr>
+<tr><td>Dissolution</td><td>2.9.3</td><td>Disintegration 2.9.1 only where justified</td></tr>
+<tr><td>Water content</td><td>2.5.12</td><td>Where the form or the stability needs it</td></tr>
+<tr><td>Microbial limits</td><td>2.6.12, 2.6.13, 5.1.4</td><td>Unless justified and omitted</td></tr>
+</tbody></table>
+<p class="tiny" style="margin-top:6px">Hardness 2.9.8, friability 2.9.7 and individual tablet weight are in-process controls, not part of the specification.</p>
+</div>
+<div>
+<p class="small" style="font-weight:700;color:var(--primary);margin-bottom:6px">Measured in line instead</p>
+<table class="simple-table" style="margin-top:0;font-size:12.5px"><thead><tr><th>Step</th><th>In-line measurement</th></tr></thead><tbody>
+<tr><td>Dispensing</td><td>Net weight, identity</td></tr>
+<tr><td>Granulation</td><td>Impeller torque</td></tr>
+<tr><td>Drying</td><td>Moisture by NIR</td></tr>
+<tr><td>Milling</td><td>Particle size</td></tr>
+<tr><td>Blending</td><td>Blend uniformity</td></tr>
+<tr><td>Compression</td><td>Compression force</td></tr>
+<tr><td>Coating</td><td>Coating thickness</td></tr>
+<tr><td>Packaging</td><td>Seal and code check</td></tr>
+</tbody></table>
+<p class="tiny" style="margin-top:6px">Time sensitivity decides where a measurement belongs. The process must react within minutes, so these sit on the equipment. Release tests can afford hours.</p>
+</div>
+</div>
+<div class="grid two" style="margin-top:16px;gap:22px">
+<div class="band" style="margin-top:0;padding:14px 18px"><strong style="font-size:15px">Standards that carry this</strong><p style="font-size:12.5px;margin-top:6px">ISA-95 / IEC 62264 places every box on a level. OPC UA carries equipment and PAT data. OPC UA LADS covers the analytical devices in QC. SiLA 2 covers instrument services where LADS is absent. VDA 5050 covers the fleet. SAP interfaces bring order and batch down from L4.</p></div>
+<div class="black" style="margin-top:0;padding:14px 18px"><strong style="font-size:15px">The connection that is still missing</strong><p style="font-size:12.5px;margin-top:6px">VDA 5050 ends at the vehicle, OPC UA at the equipment, LADS and SiLA 2 at the instrument, ISA-95 at the MES. None transfers custody of a batch between warehouse, manufacturing and the laboratory. That is the handover record.</p></div>
+</div>
 </div>
 </section>
 
