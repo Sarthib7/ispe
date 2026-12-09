@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>ONE | Connected Tablet Manufacturing</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap');
@@ -101,19 +102,22 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 .photo-plane .kicker{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);font-weight:700}
 .photo-plane b{font-size:16.5px;letter-spacing:-.01em}
 .photo-plane span.says{font-size:12.5px;color:#333;line-height:1.35}
-.image-slide{padding:0 0 48px;background:#fff}
-.image-slide .slide-inner{max-width:none;margin:0;width:100%;height:calc(100vh - 48px);display:grid;place-items:center}
+.image-slide{padding:0 0 56px;background:#fff}
+.image-slide .slide-inner{max-width:none;margin:0;width:100%;height:calc(100vh - 56px);display:grid;place-items:center}
 .image-slide img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
 .simple-figure svg{width:100% !important;height:auto !important;min-width:0 !important;margin:0}
-.develop-layout{display:grid;grid-template-columns:1.45fr .85fr;gap:24px;margin-top:28px;align-items:stretch}
-.develop-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
-.develop-item{border-top:1px solid var(--line);padding-top:14px}
-.develop-item b{display:block;font-size:17px;color:var(--primary);margin-bottom:5px;letter-spacing:-.01em}
-.develop-item span{display:block;font-size:15px;color:#333;line-height:1.4}
-.ask-card{display:flex;flex-direction:column;justify-content:center}
-.ask-line{border-top:1px solid rgba(255,255,255,.3);padding:13px 0;font-size:19px;line-height:1.35;color:#fff}
-@media(max-width:900px){.photo-plane{grid-template-columns:1fr}.photo-plane img{height:150px}.develop-layout,.develop-grid{grid-template-columns:1fr}.image-slide .slide-inner{height:calc(100vh - 48px)}}
+@media(max-width:900px){.photo-plane{grid-template-columns:1fr}.photo-plane img{height:150px}.image-slide .slide-inner{height:calc(100vh - 56px)}}
 @media print{.image-slide{padding:0}.image-slide .slide-inner{height:auto}.image-slide img{width:100%;height:auto}}
+[data-title="Backup: QC release testing"] .slide-meta{padding-bottom:8px}
+[data-title="Backup: QC release testing"] h2{margin:8px 0 4px !important;font-size:clamp(28px,3vw,38px) !important}
+[data-title="Backup: QC release testing"] .slide-inner>p.small{margin-bottom:2px;font-size:12.5px}
+[data-title="Backup: QC release testing"] .grid.two{margin-top:10px !important;gap:16px !important}
+[data-title="Backup: QC release testing"] .simple-table th{padding-bottom:5px;font-size:10.5px;line-height:1.2}
+[data-title="Backup: QC release testing"] .simple-table td{padding:7px 10px 7px 0;font-size:12px;line-height:1.3}
+[data-title="Backup: QC release testing"] .tiny{margin-top:4px;font-size:10.3px;line-height:1.25}
+[data-title="Backup: QC release testing"] .band,[data-title="Backup: QC release testing"] .black{padding:11px 14px !important}
+[data-title="Backup: QC release testing"] .band strong,[data-title="Backup: QC release testing"] .black strong{font-size:13px !important;margin-bottom:4px}
+[data-title="Backup: QC release testing"] .band p,[data-title="Backup: QC release testing"] .black p{font-size:11.5px !important;line-height:1.32;margin-top:4px !important}
 </style>
 </head>
 <body>
@@ -232,6 +236,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </section>
 
 
+
 <section class="slide compact-slide" data-title="Clear responsibilities">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
@@ -269,11 +274,10 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 <section class="slide compact-slide centered" data-title="Recommendations">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>08</strong> · Recommendations</span><span>Supplier and industry recommendations</span></div>
+<div class="slide-meta"><span><strong>09</strong> · Recommendations</span><span>Open development and the ask</span></div>
 <h2>Build the missing standard.</h2>
-<div class="band" style="margin-top:24px;padding:30px 34px"><strong style="font-size:24px">Still to be developed</strong><p style="font-size:15px;margin-top:6px;color:var(--secondary)">Not covered today</p><ul style="margin:20px 0 0;padding-left:22px;font-size:18px;line-height:1.55;color:#242424"><li style="margin-bottom:10px"><strong>Event schema.</strong> Define scan, seal, airlock, task, and result events.</li><li style="margin-bottom:10px"><strong>Mapping guide.</strong> Reuse ISA-95, OPC UA, SiLA 2, and VDA 5050.</li><li style="margin-bottom:10px"><strong>Validation guidance.</strong> Cover the append-only record.</li><li><strong>Evidence guidance.</strong> Support review by exception.</li></ul></div>
+<div class="band" style="margin-top:24px;padding:30px 34px"><strong style="font-size:24px">Still to be developed</strong><p style="font-size:15px;margin-top:6px;color:var(--secondary)">Not covered today</p><ul style="margin:20px 0 0;padding-left:22px;font-size:18px;line-height:1.55;color:#242424"><li style="margin-bottom:10px"><strong>Handover event schema.</strong> Scan, seal, airlock, task, and result events.</li><li style="margin-bottom:10px"><strong>Mapping guide.</strong> Reuse ISA-95, OPC UA, SiLA 2, and VDA 5050.</li><li style="margin-bottom:10px"><strong>Validation guidance.</strong> Cover the append-only record.</li><li><strong>Evidence guidance.</strong> Support review by exception.</li></ul></div>
 <div class="black" style="padding:28px 32px;margin-top:24px"><strong style="font-size:24px">The ask</strong><p style="font-size:20px;margin-top:8px">Publish one open handover schema. Prove it in one pilot.</p></div>
-<p class="ref-note">Reference: ISA-95, OPC UA, SiLA 2, VDA 5050, and ISPE Baseline Guide Volume 8.</p>
 </div>
 </section>
 
