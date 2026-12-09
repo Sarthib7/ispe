@@ -87,6 +87,7 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-width:900px){.slide{padding:28px 20px 82px}.grid,.two,.three,.four{grid-template-columns:1fr}.rule-row{grid-template-columns:52px 1fr}.rule-row span{grid-column:2}.flow-strip{grid-template-columns:1fr}.flow-cell{border-right:0;border-bottom:1px solid var(--line)}.sequence-rail{grid-template-columns:1fr}.seq{border-right:0;border-bottom:1px solid var(--line);min-height:0}.seq:last-child{border-bottom:0}.figure svg{min-width:760px}.diagram-slide .figure svg{width:900px;max-width:none;height:auto;min-width:900px}.pipeline-frame{min-height:430px}.slide-meta{font-size:12px}h1{font-size:52px}h2{font-size:42px}}
 @media print{.slide{display:block;page-break-after:always;min-height:auto}.footer-nav{display:none}body{background:#fff}.pipeline-frame iframe{display:none}.bg-factory{display:none}}
 .intro-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:30px}.plane-card{padding:24px;min-height:190px;border-right:1px solid var(--line)}.plane-card:last-child{border-right:0}.plane-card b{display:block;font-size:22px;margin-bottom:10px}.plane-card span{color:#444;font-size:15px;line-height:1.4}.plane-icon{width:48px;height:48px;border:1px solid #00649d;border-radius:4px;margin-bottom:24px;display:grid;place-items:center}.plane-icon svg{display:block}.meme{border:1px solid var(--line);background:#f2f2f3;margin-top:24px;padding:18px;border-radius:4px}.meme svg{width:100%;height:auto;display:block}.gov-highlight{background:#e5f7fb;font-weight:650}.ref-note{font-size:11px;color:var(--secondary);margin-top:12px}.question-list{border-top:1px solid var(--line);margin-top:28px}.question-list div{padding:18px 0;border-bottom:1px solid var(--line);font-size:22px;letter-spacing:-.02em}@media(max-width:900px){.intro-grid{grid-template-columns:1fr}.plane-card{border-right:0;border-bottom:1px solid var(--line)}}
+.slide.active.centered{justify-content:center}
 [data-title="Workflow"] h2{font-size:54px;margin:16px 0 8px}[data-title="Workflow"] .figure svg{height:62vh}
 [data-title="Title"] h1{font-size:clamp(46px,6vw,82px);margin:28px 0 16px}[data-title="Title"] .plane-card{min-height:150px;padding:18px 22px}[data-title="Title"] .black{padding:20px 24px;margin-top:20px}.meme{padding:10px}.meme svg{width:min(720px,100%);margin:0 auto}.question-list div{padding:12px 0;font-size:19px}
 </style>
@@ -184,10 +185,24 @@ a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
 </div>
 </section>
 
-<section class="slide compact-slide" data-title="Open discussion">
+<section class="slide compact-slide centered" data-title="People and change">
+<div class="slide-inner">
+<div class="slide-meta"><span><strong>08</strong> · People and change</span><span>Brief deliverable: people and change</span></div>
+<h2>People and change.</h2>
+<p class="lede" style="font-size:clamp(21px,2.2vw,27px)">A people and change plan covering ownership, training, communication and acceptance.</p>
+<h3 style="margin-top:34px;font-size:24px">Good communication</h3>
+<div class="grid two" style="margin-top:18px;gap:24px">
+<div class="band" style="margin-top:0;padding:28px 30px"><strong style="font-size:22px">Participative change management</strong><p style="font-size:18px;margin-top:10px">Involve employees actively. Employees test the robots and help shape the workflows.</p></div>
+<div class="band" style="margin-top:0;padding:28px 30px"><strong style="font-size:22px">Reskilling and upskilling</strong><p style="font-size:18px;margin-top:10px">Maintain employability. Qualify employees for new tasks.</p></div>
+</div>
+<div class="black" style="padding:34px 36px;margin-top:30px"><strong style="font-size:28px">Ownership: the lead operator</strong><p style="font-size:18px;margin-top:10px">One lead operator can control several robots, so positions can be reduced over the long term. Training uses the responsibility table. The site flow owner communicates changes and runs exception drills before go-live.</p></div>
+</div>
+</section>
+
+<section class="slide compact-slide centered" data-title="Open discussion">
 <div class="bg-factory" aria-hidden="true"><iframe src="anatomy-pipeline.html?autoplay=1&amp;bare=1" tabindex="-1" scrolling="no" title=""></iframe></div>
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>08</strong> · Open discussion</span><span>Thank you</span></div>
+<div class="slide-meta"><span><strong>09</strong> · Open discussion</span><span>Thank you</span></div>
 <h2>The boundary is the real design question.</h2>
 <div class="meme"><svg viewBox="0 0 900 270" role="img" aria-label="Robot waiting at an airlock meme"><rect width="900" height="270" fill="#fafafa"/><rect x="500" y="45" width="230" height="170" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><rect x="550" y="75" width="130" height="110" rx="4" fill="#eee" stroke="#111" stroke-width="2"/><circle cx="190" cy="140" r="55" fill="#fff" stroke="#111" stroke-width="3"/><rect x="145" y="130" width="90" height="55" rx="8" fill="#111"/><circle cx="168" cy="154" r="5" fill="#fff"/><circle cx="212" cy="154" r="5" fill="#fff"/><path d="M245 145 L500 145" stroke="#111" stroke-width="3" stroke-dasharray="8 8"/><text x="450" y="35" font-family="monospace" font-size="20" text-anchor="middle">AMR WAITING AT AIRLOCK</text><text x="450" y="245" font-family="monospace" font-size="22" text-anchor="middle">Scan says yes. Door says maybe.</text></svg></div>
 <p class="small" style="margin-top:18px">Thank you. Team One.</p>
