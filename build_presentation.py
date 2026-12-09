@@ -93,111 +93,79 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 
 <section class="slide active" data-title="Title">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>01</strong> · Team One</span><span>Oral solid dose manufacturing</span></div>
-<h1>ONE for tablet manufacturing.</h1>
-<p class="lede">ONE is the Operational Network for Execution. It coordinates warehouse, manufacturing, and quality control for small-molecule oral solid dose production.</p>
-<div class="intro-grid">
-<div class="plane-card"><div class="plane-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3V10z"/><path d="M8 20v-7h8v7"/><path d="M8 16.5h8"/></svg></div><b>Warehouse</b><span>Inventory, lot status, picking, staging, and warehouse handover.</span></div>
-<div class="plane-card"><div class="plane-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9l5 3.2V9l5 3.2V9l5 3.2V21"/><path d="M17 6h3v4"/></svg></div><b>Manufacturing</b><span>Batch execution, equipment suitability, process evidence, and material use.</span></div>
-<div class="plane-card"><div class="plane-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.6 17a2.3 2.3 0 0 0 2 3.4h8.8a2.3 2.3 0 0 0 2-3.4l-4.9-8.8V3"/><path d="M7.2 14.5h9.6"/></svg></div><b>Quality control</b><span>Sample receipt, testing, review, result status, and quality evidence.</span></div>
+<div class="slide-meta"><span><strong>01</strong> · Team One</span><span>ISPE International Emerging Leader Hackathon</span></div>
+<h1>ONE.</h1>
+<p class="lede">Operational Network for Execution.<br>One connected pharma site for tablet manufacturing.</p>
+<div class="black"><strong>The challenge</strong><p>How can mobile robots move materials and samples with a clear record of each handover?</p></div>
+<div class="intro-grid" style="margin-top:22px">
+<div class="plane-card" style="min-height:120px;padding:16px 20px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3V10z"/><path d="M8 20v-7h8v7"/><path d="M8 16.5h8"/></svg></div><b style="font-size:17px">Warehouse</b><span style="font-size:13px">Pick and stage materials.</span></div>
+<div class="plane-card" style="min-height:120px;padding:16px 20px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9l5 3.2V9l5 3.2V9l5 3.2V21"/><path d="M17 6h3v4"/></svg></div><b style="font-size:17px">Manufacturing</b><span style="font-size:13px">Supply the line and send a sample.</span></div>
+<div class="plane-card" style="min-height:120px;padding:16px 20px"><div class="plane-icon" style="margin-bottom:12px;width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.6 17a2.3 2.3 0 0 0 2 3.4h8.8a2.3 2.3 0 0 0 2-3.4l-4.9-8.8V3"/><path d="M7.2 14.5h9.6"/></svg></div><b style="font-size:17px">Quality lab</b><span style="font-size:13px">Test the sample and share the result.</span></div>
 </div>
-<div class="black"><strong>ONE · Operational Network for Execution</strong><p>One coordination layer. Three operating planes. One shared handover record.</p></div>
 </div>
 </section>
 
-<section class="slide" data-title="Problem">
+<section class="slide" data-title="What is ONE">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>02</strong> · Problem</span><span>Pain points before the solution</span></div>
+<div class="slide-meta"><span><strong>02</strong> · What is ONE</span><span>Problem and answer</span></div>
 <h2>Each plane works. The handovers fail.</h2>
 <div class="rule-list">
 <div class="rule-row"><span class="num">01</span><b>Material waits</b><span>The warehouse has stock, but manufacturing does not know exactly where the sealed container is.</span></div>
 <div class="rule-row"><span class="num">02</span><b>Valid materials can fail together</b><span>Each material can be inside specification. A bad combination of valid materials can still create a bad batch.</span></div>
-<div class="rule-row"><span class="num">03</span><b>Priority is unclear</b><span>MES knows batch impact. WMS knows inventory. QC knows sample urgency. No shared view explains what should move first.</span></div>
-<div class="rule-row"><span class="num">04</span><b>Proof is fragmented</b><span>Scans, airlock states, robot events, sensor values, and sample custody live in different systems.</span></div>
-<div class="rule-row"><span class="num">05</span><b>Exceptions bounce</b><span>A wrong container or blocked granulation line crosses several teams before someone owns the decision.</span></div>
+<div class="rule-row"><span class="num">03</span><b>Proof is fragmented</b><span>Scans, airlock states, robot events, sensor values, and sample custody live in different systems.</span></div>
+<div class="rule-row"><span class="num">04</span><b>Exceptions bounce</b><span>A wrong container or blocked granulation line crosses several teams before someone owns the decision.</span></div>
 </div>
-<div class="band"><strong>Result</strong><p>Operators reconstruct events manually. Normal values are re-reviewed. The site loses time even when every local system is working.</p></div>
-</div>
-</section>
-
-<section class="slide" data-title="Operating model">
-<div class="slide-inner">
-<div class="slide-meta"><span><strong>03</strong> · Operating model</span><span>Three planes plus ONE</span></div>
-<h2>ONE coordinates. The planes keep authority.</h2>
-<div class="flow-strip">
-<div class="flow-cell accent"><b>ONE</b><span>Order intake, readiness checks, priority, handover record, dashboard, and exception visibility.</span></div>
-<div class="flow-cell"><b>Warehouse</b><span>WMS owns stock, lot status, picking, staging, and warehouse handover proof.</span></div>
-<div class="flow-cell"><b>Manufacturing</b><span>MES owns GMP batch decisions. The orchestrator executes logistics tasks below MES.</span></div>
-<div class="flow-cell"><b>Quality control</b><span>LIMS owns sample receipt, testing, review, and result status.</span></div>
-<div class="flow-cell"><b>Physical work</b><span>Fleet managers, robots, airlocks, equipment, sensors, and trained operators perform the work.</span></div>
-</div>
-<div class="band"><strong>Boundary</strong><p>ONE is the coordination and evidence layer. Its USP is one shared handover record across the planes. It does not replace WMS, MES, or LIMS.</p></div>
-<p class="ref-note">Reference: ISA-95 separation of business, operations, and control responsibilities.</p>
+<div class="black"><strong>ONE is the coordination and evidence layer</strong><p>One shared handover record across warehouse, manufacturing, and quality control. The planes keep authority: WMS owns stock, MES owns the batch, LIMS owns the result. ONE does not replace them.</p></div>
 </div>
 </section>
 
-<section class="slide diagram-slide" data-title="System view">
+<section class="slide diagram-slide" data-title="System architecture">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>04</strong> · System diagram</span><span>Required artifact</span></div>
-<h2>ONE system view.</h2>
+<div class="slide-meta"><span><strong>03</strong> · System diagram</span><span>Required artifact 1 of 7</span></div>
+<h2>System architecture.</h2>
 <div class="figure">__ARCH__</div>
 <div class="figure-note"><span>Labeled arrows show the operating flow. Reference: ISA-95 and ISPE Baseline Guide Volume 8.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
 </div>
 </section>
 
-<section class="slide diagram-slide" data-title="Manufacturing focus">
+<section class="slide diagram-slide" data-title="Manufacturing zoom">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>05</strong> · Scope</span><span>Manufacturing plane</span></div>
-<h2>We focus on manufacturing.</h2>
+<div class="slide-inner">
+<div class="slide-meta"><span><strong>04</strong> · Manufacturing zoom</span><span>Our assigned scope</span></div>
+<h2>Inside the manufacturing plane.</h2>
 <div class="figure">__FOCUS__</div>
-<div class="figure-note"><span>Warehouse and QC stay connected, but the manufacturing plane is the scope of this proposal.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
+<div class="figure-note"><span>MES decides. Orchestrated execution runs the work. Warehouse and QC connect at the edges.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a></span></div>
 </div>
 </section>
 
-<section class="slide" data-title="Order to airlock">
+<section class="slide diagram-slide" data-title="End-to-end workflow">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>06</strong> · How work starts</span><span>Order to airlock</span></div>
-<h2>First ONE checks readiness. Then physical work starts.</h2>
-<div class="sequence-rail">
-<div class="seq"><div class="seq-num">01</div><b>Create order</b><p>ONE receives the manufacturing order.</p></div>
-<div class="seq"><div class="seq-num">02</div><b>Check materials</b><p>WMS confirms approved material, quantity, location, and release status.</p></div>
-<div class="seq"><div class="seq-num">03</div><b>Check equipment</b><p>MES confirms recipe fit, suitability, clean state, and calibration.</p></div>
-<div class="seq"><div class="seq-num">04</div><b>Release work</b><p>ONE releases movement. MES receives the production request.</p></div>
-<div class="seq airlock"><div class="seq-num">05</div><b>Move to airlock</b><p>The warehouse fleet manager moves the sealed container.</p></div>
-<div class="seq"><div class="seq-num">06</div><b>Notify manufacturing</b><p>MES and ONE receive the delivery event. The internal mission can start.</p></div>
-</div>
-<div class="band"><strong>Exception example</strong><p>If the wrong container reaches the airlock, the handover stops. WMS corrects the material. MES decides batch impact. QA owns deviation disposition.</p></div>
-</div>
-</section>
-
-<section class="slide" data-title="Execution tasks">
-<div class="slide-inner">
-<div class="slide-meta"><span><strong>07</strong> · Manufacturing execution</span><span>MES plus orchestrated tasks</span></div>
-<h2>MES decides. Orchestrated tasks execute.</h2>
-<div class="rule-list">
-<div class="rule-row"><span class="num">T1</span><b>Retrieve</b><span>Move the correct container from the airlock to the correct manufacturing zone. Scan container, location, actor, and time.</span></div>
-<div class="rule-row"><span class="num">T2</span><b>Verify and dispense</b><span>Confirm identity, quantity, quality status, scale result, operator, and equipment state before use.</span></div>
-<div class="rule-row"><span class="num">T3</span><b>Execute batch process</b><span>Run granulation, blending, compression, and coating or inspection inside validated equipment and ranges.</span></div>
-<div class="rule-row"><span class="num">T4</span><b>Sample and close</b><span>Create the sealed QC sample, track custody, return the result, and close the mission in MES.</span></div>
-</div>
-<div class="band"><strong>Exception example</strong><p>If granulation line A fails, the orchestrator stops logistics and escalates. It does not select line B. MES decides whether line B is validated for this product. A trained person handles the physical fault.</p></div>
-<p class="ref-note">Reference: ISPE MES guidance on electronic batch records and review by exception.</p>
-</div>
-</section>
-
-<section class="slide diagram-slide" data-title="Workflow">
-<div class="slide-inner">
-<div class="slide-meta"><span><strong>08</strong> · End-to-end workflow</span><span>Required artifact</span></div>
+<div class="slide-meta"><span><strong>05</strong> · End-to-end workflow</span><span>Required artifact 2 of 7</span></div>
 <h2>One batch. One connected flow.</h2>
 <div class="figure">__E2E__</div>
-<div class="figure-note"><span>One connected workflow. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a> · <a href="anatomy-pipeline.html">Interactive factory illustration</a></span></div>
-<p class="ref-note">Pilot: prove one material handover and one sample return. Scale-up: repeat the same handover pattern. Industry need: a shared handover schema for scan, seal, airlock, task, and result events.</p>
+<div class="figure-note"><span>Trigger: a manufacturing order released in ONE starts the chain. Reference: ISPE Baseline Guide Volume 8 and Plug and Produce principles.</span><span><a href="__DIAG__/build_editorial_diagrams.py">Diagram source</a> · <a href="anatomy-pipeline.html">Interactive factory illustration</a></span></div>
+</div>
+</section>
+
+<section class="slide compact-slide" data-title="Scope and requirements">
+<div class="slide-inner">
+<div class="slide-meta"><span><strong>06</strong> · Scope and requirements</span><span>Brief deliverables 3 to 7, super brief</span></div>
+<h2>What the brief asks for.</h2>
+<table class="simple-table"><thead><tr><th>Deliverable</th><th>Our answer</th></tr></thead><tbody>
+<tr><td>Exception example 1</td><td>Wrong container reaches the airlock. Scan and seal mismatch stops the handover. WMS corrects the material. MES decides batch impact. QA owns the deviation. Shown live in the interactive factory.</td></tr>
+<tr><td>Exception example 2</td><td>Granulation line A fails. The orchestrator stops logistics and escalates. It does not select line B. MES decides whether validated line B fits this product. A trained person handles the physical fault.</td></tr>
+<tr><td>Pilot proposal</td><td>Prove one material handover and one sample return at one site: scan, seal, airlock, task, and result events on one batch identity.</td></tr>
+<tr><td>Roadmap</td><td>Repeat the same handover pattern across more equipment and sites. Scale by reuse, not redesign.</td></tr>
+<tr><td>People and change</td><td>One owner per fact. Training uses the responsibility table. The site flow owner communicates changes and runs exception drills before go-live.</td></tr>
+<tr><td>Supplier and industry recommendations</td><td>A shared handover schema is the missing standard. ISA-95, OPC UA, SiLA 2, and VDA 5050 cover their own layers. None defines scan, seal, airlock, task, and result events across the three planes.</td></tr>
+</tbody></table>
+<p class="ref-note">Scope: technology alone is not enough. This proposal covers workflow, governance, ownership, and adoption, as the brief requires.</p>
 </div>
 </section>
 
 <section class="slide compact-slide" data-title="Clear responsibilities">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>09</strong> · Clear responsibilities</span><span>People, ownership, and data governance</span></div>
+<div class="slide-meta"><span><strong>07</strong> · Clear responsibilities</span><span>Success criterion, named exactly</span></div>
 <h2>Clear responsibilities.</h2>
 <table class="simple-table"><thead><tr><th>Fact</th><th>System of record</th><th>Accountable role</th></tr></thead><tbody>
 <tr><td>Production order, recipe, route</td><td>PAS-X MES</td><td>Production</td></tr>
@@ -208,14 +176,14 @@ a{color:#000;text-decoration-thickness:1px;text-underline-offset:3px}
 <tr><td>Batch disposition</td><td>MES, signed by the QP</td><td>QA</td></tr>
 <tr class="gov-highlight"><td>Handover record, chain of custody</td><td>ONE Handover Bus, append only</td><td>Site flow owner</td></tr>
 </tbody></table>
-<div class="band"><strong>Adoption rule</strong><p>One owner per fact, never a shared one. ONE owns exactly one row. This adds a single validation scope and does not force requalification of the six systems above it. Training uses this table. The site flow owner communicates changes and runs exception drills before go-live.</p></div>
+<div class="band"><strong>Adoption rule</strong><p>One owner per fact, never a shared one. ONE owns exactly one row. This adds a single validation scope and does not force requalification of the six systems above it.</p></div>
 <p class="ref-note">Reference: APQ Guide: Cultural Excellence and Pharma 4.0 Holistic Digital Enablement.</p>
 </div>
 </section>
 
 <section class="slide compact-slide" data-title="Open discussion">
 <div class="slide-inner">
-<div class="slide-meta"><span><strong>10</strong> · Open discussion</span><span>Thank you</span></div>
+<div class="slide-meta"><span><strong>08</strong> · Open discussion</span><span>Thank you</span></div>
 <h2>The boundary is the real design question.</h2>
 <div class="question-list">
 <div>Where exactly should MES end and orchestration begin?</div>

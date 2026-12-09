@@ -6,7 +6,7 @@ This repository contains Team One's presentation and supporting artifacts for th
 
 | Need | Open | Use |
 |---|---|---|
-| Newest 10-slide presentation | `index.html` | Present this file. Use the arrow keys. |
+| Newest 8-slide presentation | `index.html` | Present this file. Use the arrow keys. |
 | Same newest presentation, explicit name | `NEWEST-tablet-presentation.html` | Share or download this copy. It is identical to `index.html`. |
 | PowerPoint version | `ONE-tablet-presentation.pptx` | Present in PowerPoint, Keynote, or Google Slides. Slides are fixed images of the newest deck. |
 | Diagram generator | `diagrams/current/build_editorial_diagrams.py` | Edit this Python file, run it, then run `build_presentation.py`. It writes the editorial system, focus, and workflow SVGs. |
@@ -27,19 +27,18 @@ This repository contains Team One's presentation and supporting artifacts for th
 
 ## Newest presentation status
 
-`index.html` and `NEWEST-tablet-presentation.html` are byte-identical. Both contain the newest 10-slide deck.
+`index.html` and `NEWEST-tablet-presentation.html` are byte-identical. Both contain the newest 8-slide deck.
 
 The deck uses the product name **ONE · Operational Network for Execution**. It covers:
 
-1. Title and operating planes.
-2. Pain points before the solution.
-3. ONE operating model.
-4. Full system view.
-5. Manufacturing focus view.
-6. Order-to-airlock readiness sequence.
-7. MES and orchestrated execution tasks.
-8. Connected end-to-end workflow.
-9. Clear responsibilities and data governance.
+1. Simple title with the challenge statement.
+2. What is ONE: handover pain points and the coordination answer.
+3. System architecture (required artifact).
+4. Manufacturing zoom, the assigned scope.
+5. End-to-end workflow (required artifact), linked to the interactive factory.
+6. Scope and requirements: exceptions, pilot, roadmap, people, supplier recommendations, super brief.
+7. Clear responsibilities and data governance.
+8. Open discussion.
 10. Open discussion and thank-you close.
 
 The interactive pipeline is not part of the newest deck. It remains in `interactive-pipeline/` as a backup and future demonstration artifact.
